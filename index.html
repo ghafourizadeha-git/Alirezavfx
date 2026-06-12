@@ -1,0 +1,1156 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ALIREZAVFX - مدیریت پروژه‌های فیلم‌سازی</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&family=Orbitron:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#08080c;
+  --bg-secondary:#0e0e14;
+  --surface:#16161e;
+  --surface-hover:#1e1e28;
+  --surface-alt:#20202c;
+  --border:#26263a;
+  --border-light:#36364a;
+  --accent:#e8a825;
+  --accent-hover:#f0bc40;
+  --accent-muted:rgba(232,168,37,.12);
+  --accent-glow:rgba(232,168,37,.25);
+  --accent2:#c43a3a;
+  --accent2-muted:rgba(196,58,58,.12);
+  --text:#f0ece4;
+  --text-secondary:#a09888;
+  --text-muted:#6a6460;
+  --success:#4ade80;
+  --success-bg:rgba(74,222,128,.1);
+  --warning:#fbbf24;
+  --warning-bg:rgba(251,191,36,.1);
+  --danger:#f87171;
+  --danger-bg:rgba(248,113,113,.1);
+  --info:#60a5fa;
+  --info-bg:rgba(96,165,250,.1);
+  --sidebar-w:256px;
+  --radius:12px;
+  --radius-sm:8px;
+  --radius-xs:6px;
+  --shadow:0 4px 24px rgba(0,0,0,.5);
+  --shadow-lg:0 8px 40px rgba(0,0,0,.7);
+  --transition:all .25s cubic-bezier(.4,0,.2,1);
+}
+[data-theme="light"]{
+  --bg:#f4f0e8;--bg-secondary:#faf7f0;--surface:#ffffff;--surface-hover:#f8f5ec;
+  --surface-alt:#f0ece4;--border:#e0d8c8;--border-light:#d0c8b8;
+  --text:#1a1a1a;--text-secondary:#6a6460;--text-muted:#9a9490;
+  --shadow:0 4px 24px rgba(0,0,0,.07);--shadow-lg:0 8px 40px rgba(0,0,0,.1);
+}
+html{font-size:14px;scroll-behavior:smooth}
+body{font-family:'Vazirmatn',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden;line-height:1.7}
+::-webkit-scrollbar{width:5px;height:5px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:var(--border);border-radius:3px}
+::-webkit-scrollbar-thumb:hover{background:var(--border-light)}
+
+.sidebar{position:fixed;top:0;right:0;width:var(--sidebar-w);height:100vh;background:var(--bg-secondary);border-left:1px solid var(--border);display:flex;flex-direction:column;z-index:100;transition:var(--transition)}
+.sidebar-header{padding:22px 18px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:12px}
+.sidebar-logo{width:44px;height:44px;background:linear-gradient(135deg,var(--accent) 0%,#b87a10 100%);border-radius:var(--radius-sm);display:flex;align-items:center;justify-content:center;font-family:'Orbitron',sans-serif;font-weight:800;color:#000;font-size:.72rem;letter-spacing:.04em;flex-shrink:0;text-align:center;line-height:1.1;box-shadow:0 0 20px var(--accent-glow)}
+.sidebar-brand{display:flex;flex-direction:column}
+.sidebar-brand h1{font-family:'Orbitron',sans-serif;font-size:1rem;font-weight:800;color:var(--accent);letter-spacing:.04em}
+.sidebar-brand span{font-size:.68rem;color:var(--text-muted);font-weight:400}
+.sidebar-nav{flex:1;overflow-y:auto;padding:12px 10px}
+.nav-section{margin-bottom:6px}
+.nav-section-title{font-size:.62rem;color:var(--text-muted);padding:8px 14px 4px;font-weight:600;text-transform:uppercase;letter-spacing:.06em}
+.nav-item{display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:var(--radius-sm);cursor:pointer;transition:var(--transition);color:var(--text-secondary);font-size:.82rem;font-weight:500;position:relative;margin-bottom:1px}
+.nav-item:hover{background:var(--surface);color:var(--text)}
+.nav-item.active{background:var(--accent-muted);color:var(--accent);font-weight:600}
+.nav-item.active::before{content:'';position:absolute;right:0;top:50%;transform:translateY(-50%);width:3px;height:20px;background:var(--accent);border-radius:0 3px 3px 0}
+.nav-item svg{width:17px;height:17px;flex-shrink:0;opacity:.6}
+.nav-item.active svg{opacity:1}
+.nav-badge{margin-right:auto;background:var(--accent2);color:#fff;font-size:.58rem;padding:2px 7px;border-radius:10px;font-weight:700;min-width:18px;text-align:center}
+.sidebar-footer{padding:14px 18px;border-top:1px solid var(--border);display:flex;align-items:center;gap:10px}
+.theme-toggle{width:38px;height:38px;border-radius:var(--radius-sm);background:var(--surface);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:var(--transition);color:var(--text-secondary);flex-shrink:0}
+.theme-toggle:hover{background:var(--accent-muted);color:var(--accent);border-color:var(--accent)}
+.user-avatar{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--accent),#c43a3a);display:flex;align-items:center;justify-content:center;font-weight:700;color:#fff;font-size:.72rem;flex-shrink:0}
+
+.main{margin-right:var(--sidebar-w);min-height:100vh;transition:var(--transition)}
+.topbar{position:sticky;top:0;z-index:50;background:rgba(14,14,20,.85);border-bottom:1px solid var(--border);padding:12px 28px;display:flex;align-items:center;gap:14px;backdrop-filter:blur(16px)}
+.topbar-title{font-size:1.05rem;font-weight:700}
+.topbar-breadcrumb{font-size:.72rem;color:var(--text-muted)}
+.topbar-actions{margin-right:auto;display:flex;gap:8px;align-items:center}
+.search-box{position:relative}
+.search-box input{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-sm);padding:8px 14px 8px 34px;color:var(--text);font-family:inherit;font-size:.78rem;width:230px;transition:var(--transition);direction:rtl}
+.search-box input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-muted)}
+.search-box input::placeholder{color:var(--text-muted)}
+.search-box svg{position:absolute;left:10px;top:50%;transform:translateY(-50%);width:15px;height:15px;color:var(--text-muted)}
+.notif-btn{position:relative;width:36px;height:36px;border-radius:var(--radius-sm);background:transparent;border:1px solid var(--border);display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--text-secondary);transition:var(--transition)}
+.notif-btn:hover{background:var(--surface);color:var(--text)}
+.notif-btn .dot{position:absolute;top:5px;left:5px;width:7px;height:7px;background:var(--accent2);border-radius:50%;border:2px solid var(--bg-secondary)}
+.btn{padding:8px 18px;border-radius:var(--radius-sm);font-family:inherit;font-size:.78rem;font-weight:600;cursor:pointer;transition:var(--transition);border:none;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.btn-primary{background:linear-gradient(135deg,var(--accent),#c49518);color:#000;box-shadow:0 2px 12px var(--accent-glow)}
+.btn-primary:hover{background:linear-gradient(135deg,var(--accent-hover),#d4a520);transform:translateY(-1px);box-shadow:0 4px 20px var(--accent-glow)}
+.btn-secondary{background:var(--surface);color:var(--text);border:1px solid var(--border)}
+.btn-secondary:hover{background:var(--surface-hover);border-color:var(--border-light)}
+.btn-ghost{background:transparent;color:var(--text-secondary);padding:8px 12px}
+.btn-ghost:hover{background:var(--surface);color:var(--text)}
+.btn-danger{background:var(--danger-bg);color:var(--danger);border:1px solid rgba(248,113,113,.15)}
+.btn-danger:hover{background:rgba(248,113,113,.18)}
+.btn-sm{padding:5px 12px;font-size:.7rem}
+.content{padding:26px 28px}
+
+.stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin-bottom:26px}
+.stat-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:18px;transition:var(--transition);position:relative;overflow:hidden}
+.stat-card:hover{border-color:var(--border-light);transform:translateY(-2px);box-shadow:var(--shadow)}
+.stat-card::after{content:'';position:absolute;top:0;right:0;width:100%;height:3px;border-radius:var(--radius) var(--radius) 0 0}
+.stat-card.gold::after{background:linear-gradient(90deg,var(--accent),transparent)}
+.stat-card.green::after{background:linear-gradient(90deg,var(--success),transparent)}
+.stat-card.red::after{background:linear-gradient(90deg,var(--danger),transparent)}
+.stat-card.blue::after{background:linear-gradient(90deg,var(--info),transparent)}
+.stat-icon{width:40px;height:40px;border-radius:var(--radius-sm);display:flex;align-items:center;justify-content:center;margin-bottom:10px;font-size:1.15rem}
+.stat-card.gold .stat-icon{background:var(--accent-muted);color:var(--accent)}
+.stat-card.green .stat-icon{background:var(--success-bg);color:var(--success)}
+.stat-card.red .stat-icon{background:var(--danger-bg);color:var(--danger)}
+.stat-card.blue .stat-icon{background:var(--info-bg);color:var(--info)}
+.stat-value{font-size:1.7rem;font-weight:800;line-height:1;margin-bottom:4px}
+.stat-label{font-size:.72rem;color:var(--text-muted);font-weight:500}
+.stat-change{font-size:.68rem;margin-top:6px;display:flex;align-items:center;gap:4px}
+.stat-change.up{color:var(--success)}
+.stat-change.down{color:var(--danger)}
+
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.grid-main{display:grid;grid-template-columns:2fr 1fr;gap:18px}
+
+.panel{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden}
+.panel-header{padding:14px 18px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between}
+.panel-title{font-size:.85rem;font-weight:700}
+.panel-body{padding:14px 18px}
+.panel-body.no-pad{padding:0}
+
+.project-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:16px;cursor:pointer;transition:var(--transition);margin-bottom:10px}
+.project-card:hover{border-color:var(--accent);transform:translateY(-2px);box-shadow:0 4px 20px rgba(232,168,37,.08)}
+.project-card-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px}
+.project-card-title{font-size:.92rem;font-weight:700}
+.project-card-code{font-size:.62rem;color:var(--text-muted);font-family:'Orbitron',monospace;direction:ltr;text-align:left}
+.project-card-meta{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:10px;font-size:.72rem;color:var(--text-secondary)}
+.project-card-meta span{display:flex;align-items:center;gap:4px}
+.project-progress{margin-top:10px}
+.progress-bar{width:100%;height:5px;background:var(--bg);border-radius:3px;overflow:hidden}
+.progress-fill{height:100%;border-radius:3px;background:linear-gradient(90deg,var(--accent),var(--accent-hover));transition:width .6s cubic-bezier(.4,0,.2,1)}
+.progress-label{display:flex;justify-content:space-between;font-size:.68rem;color:var(--text-muted);margin-bottom:4px}
+
+.badge{display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:20px;font-size:.62rem;font-weight:600}
+.badge-pending{background:var(--warning-bg);color:var(--warning)}
+.badge-progress{background:var(--info-bg);color:var(--info)}
+.badge-done{background:var(--success-bg);color:var(--success)}
+.badge-danger{background:var(--danger-bg);color:var(--danger)}
+.badge-muted{background:var(--surface-alt);color:var(--text-muted)}
+.badge-accent{background:var(--accent-muted);color:var(--accent)}
+
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.form-group{margin-bottom:14px}
+.form-group.full{grid-column:1/-1}
+.form-label{display:block;font-size:.72rem;font-weight:600;color:var(--text-secondary);margin-bottom:5px}
+.form-input,.form-select,.form-textarea{width:100%;padding:9px 13px;background:var(--bg);border:1px solid var(--border);border-radius:var(--radius-sm);color:var(--text);font-family:inherit;font-size:.82rem;transition:var(--transition);direction:rtl}
+.form-input:focus,.form-select:focus,.form-textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-muted)}
+.form-textarea{min-height:90px;resize:vertical;line-height:1.8}
+.form-select{cursor:pointer;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='%236a6460' viewBox='0 0 16 16'%3E%3Cpath d='M8 11L3 6h10z'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:left 12px center}
+
+.kanban{display:flex;gap:14px;overflow-x:auto;padding-bottom:14px;min-height:480px}
+.kanban-col{min-width:270px;flex:1;background:var(--bg-secondary);border:1px solid var(--border);border-radius:var(--radius);display:flex;flex-direction:column;max-height:70vh}
+.kanban-col-header{padding:12px 14px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between}
+.kanban-col-title{font-size:.78rem;font-weight:700;display:flex;align-items:center;gap:8px}
+.kanban-col-count{width:20px;height:20px;border-radius:50%;background:var(--surface);font-size:.62rem;display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--text-muted)}
+.kanban-col-body{padding:8px;flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:6px}
+.kanban-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-sm);padding:12px;cursor:grab;transition:var(--transition)}
+.kanban-card:hover{border-color:var(--accent);transform:translateY(-1px);box-shadow:var(--shadow)}
+.kanban-card-title{font-size:.78rem;font-weight:600;margin-bottom:5px}
+.kanban-card-meta{display:flex;justify-content:space-between;align-items:center;font-size:.65rem;color:var(--text-muted)}
+.kanban-card-priority{width:7px;height:7px;border-radius:50%;flex-shrink:0}
+.kanban-card-priority.high{background:var(--danger)}
+.kanban-card-priority.medium{background:var(--warning)}
+.kanban-card-priority.low{background:var(--success)}
+
+.checklist-item{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:var(--radius-sm);transition:var(--transition);cursor:pointer;border:1px solid transparent}
+.checklist-item:hover{background:var(--surface-hover)}
+.checklist-item.checked{opacity:.45}
+.checklist-item.checked .checklist-text{text-decoration:line-through}
+.check-box{width:19px;height:19px;border-radius:var(--radius-xs);border:2px solid var(--border-light);display:flex;align-items:center;justify-content:center;transition:var(--transition);flex-shrink:0}
+.checklist-item.checked .check-box{background:var(--accent);border-color:var(--accent)}
+.check-box svg{width:11px;height:11px;color:#000;opacity:0;transition:var(--transition)}
+.checklist-item.checked .check-box svg{opacity:1}
+.checklist-text{font-size:.8rem;font-weight:500}
+
+.data-table{width:100%;border-collapse:collapse}
+.data-table th{text-align:right;padding:9px 12px;font-size:.68rem;font-weight:700;color:var(--text-muted);text-transform:uppercase;letter-spacing:.03em;border-bottom:1px solid var(--border);background:var(--bg-secondary)}
+.data-table td{padding:10px 12px;font-size:.78rem;border-bottom:1px solid var(--border);vertical-align:middle}
+.data-table tbody tr{transition:var(--transition)}
+.data-table tbody tr:hover{background:var(--surface-hover)}
+
+.calendar{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden}
+.calendar-header{padding:12px 16px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--border)}
+.calendar-header h3{font-size:.82rem;font-weight:700}
+.calendar-nav{display:flex;gap:4px}
+.calendar-nav button{width:26px;height:26px;border-radius:var(--radius-xs);background:transparent;border:1px solid var(--border);color:var(--text-secondary);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:.75rem;transition:var(--transition)}
+.calendar-nav button:hover{background:var(--surface-hover);color:var(--text)}
+.calendar-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;padding:8px}
+.calendar-day-name{text-align:center;font-size:.58rem;color:var(--text-muted);padding:5px;font-weight:600}
+.calendar-day{text-align:center;padding:7px 4px;font-size:.72rem;border-radius:var(--radius-xs);cursor:pointer;transition:var(--transition);font-weight:500}
+.calendar-day:hover{background:var(--surface-hover)}
+.calendar-day.today{background:var(--accent);color:#000;font-weight:700}
+.calendar-day.has-event::after{content:'';display:block;width:4px;height:4px;background:var(--accent);border-radius:50%;margin:2px auto 0}
+.calendar-day.other-month{opacity:.25}
+
+.revision-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-sm);padding:13px;margin-bottom:8px;transition:var(--transition)}
+.revision-card:hover{border-color:var(--border-light)}
+.revision-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.revision-num{font-size:.68rem;color:var(--accent);font-weight:700;background:var(--accent-muted);padding:2px 8px;border-radius:10px}
+.revision-title{font-size:.82rem;font-weight:600;margin-bottom:3px}
+.revision-desc{font-size:.72rem;color:var(--text-secondary);margin-bottom:6px}
+.revision-meta{display:flex;gap:14px;font-size:.65rem;color:var(--text-muted)}
+
+.note-card{background:var(--surface-alt);border:1px solid var(--border);border-radius:var(--radius-sm);padding:13px;margin-bottom:8px;cursor:pointer;transition:var(--transition)}
+.note-card:hover{border-color:var(--accent-muted)}
+.note-title{font-size:.82rem;font-weight:600;margin-bottom:3px}
+.note-preview{font-size:.72rem;color:var(--text-muted);line-height:1.6;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.note-date{font-size:.62rem;color:var(--text-muted);margin-top:6px}
+
+.file-item{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:var(--radius-sm);transition:var(--transition);border:1px solid transparent}
+.file-item:hover{background:var(--surface-hover);border-color:var(--border)}
+.file-icon{width:34px;height:34px;border-radius:var(--radius-xs);display:flex;align-items:center;justify-content:center;font-size:.78rem;font-weight:700;flex-shrink:0}
+.file-icon.video{background:var(--info-bg);color:var(--info)}
+.file-icon.audio{background:var(--success-bg);color:var(--success)}
+.file-icon.image{background:var(--accent-muted);color:var(--accent)}
+.file-icon.doc{background:var(--warning-bg);color:var(--warning)}
+.file-info{flex:1}
+.file-name{font-size:.78rem;font-weight:600}
+.file-size{font-size:.62rem;color:var(--text-muted)}
+
+.activity-item{display:flex;gap:10px;padding:9px 0;border-bottom:1px solid var(--border)}
+.activity-item:last-child{border:none}
+.activity-dot{width:7px;height:7px;border-radius:50%;margin-top:6px;flex-shrink:0}
+.activity-content{flex:1}
+.activity-text{font-size:.75rem;line-height:1.6}
+.activity-time{font-size:.62rem;color:var(--text-muted);margin-top:2px}
+
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.65);backdrop-filter:blur(4px);z-index:200;display:none;align-items:center;justify-content:center;padding:16px}
+.modal-overlay.show{display:flex}
+.modal{background:var(--bg-secondary);border:1px solid var(--border);border-radius:var(--radius);width:100%;max-width:700px;max-height:85vh;overflow-y:auto;box-shadow:var(--shadow-lg);animation:modalIn .3s ease}
+@keyframes modalIn{from{opacity:0;transform:translateY(16px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+.modal-header{padding:18px 22px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;background:var(--bg-secondary);z-index:1}
+.modal-title{font-size:.95rem;font-weight:700}
+.modal-close{width:30px;height:30px;border-radius:var(--radius-xs);background:transparent;border:1px solid var(--border);color:var(--text-muted);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:1.1rem;transition:var(--transition)}
+.modal-close:hover{background:var(--danger-bg);color:var(--danger);border-color:rgba(248,113,113,.25)}
+.modal-body{padding:22px}
+.modal-footer{padding:14px 22px;border-top:1px solid var(--border);display:flex;justify-content:flex-start;gap:8px}
+
+.tabs{display:flex;gap:3px;border-bottom:1px solid var(--border);padding:0 18px;margin-bottom:0}
+.tab{padding:9px 14px;font-size:.75rem;font-weight:500;color:var(--text-muted);cursor:pointer;border-bottom:2px solid transparent;transition:var(--transition);margin-bottom:-1px}
+.tab:hover{color:var(--text)}
+.tab.active{color:var(--accent);border-bottom-color:var(--accent);font-weight:600}
+
+.empty-state{text-align:center;padding:50px 20px;color:var(--text-muted)}
+.empty-state svg{width:56px;height:56px;margin-bottom:14px;opacity:.25}
+.empty-state h3{font-size:.95rem;font-weight:600;color:var(--text-secondary);margin-bottom:6px}
+.empty-state p{font-size:.78rem;max-width:340px;margin:0 auto 18px;line-height:1.7}
+
+.timeline{position:relative;padding-right:22px}
+.timeline::before{content:'';position:absolute;right:6px;top:0;bottom:0;width:2px;background:var(--border)}
+.timeline-item{position:relative;margin-bottom:18px;padding-right:22px}
+.timeline-dot{position:absolute;right:-18px;top:4px;width:12px;height:12px;border-radius:50%;border:3px solid var(--accent);background:var(--bg);z-index:1}
+.timeline-dot.active{background:var(--accent)}
+.timeline-date{font-size:.68rem;color:var(--text-muted);margin-bottom:3px;font-weight:500}
+.timeline-title{font-size:.82rem;font-weight:600;margin-bottom:2px}
+
+.toast-container{position:fixed;top:18px;left:18px;z-index:300;display:flex;flex-direction:column;gap:6px}
+.toast{padding:11px 16px;border-radius:var(--radius-sm);font-size:.78rem;font-weight:500;box-shadow:var(--shadow-lg);animation:toastIn .3s ease;direction:rtl;display:flex;align-items:center;gap:8px}
+.toast.success{background:#065f46;color:#a7f3d0;border:1px solid #059669}
+.toast.error{background:#7f1d1d;color:#fca5a5;border:1px solid #dc2626}
+.toast.info{background:#1e3a5f;color:#93c5fd;border:1px solid #2563eb}
+@keyframes toastIn{from{opacity:0;transform:translateX(-24px)}to{opacity:1;transform:translateX(0)}}
+
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+.animate-in{animation:fadeUp .4s ease forwards}
+.stagger-1{animation-delay:.05s;opacity:0}
+.stagger-2{animation-delay:.1s;opacity:0}
+.stagger-3{animation-delay:.15s;opacity:0}
+.stagger-4{animation-delay:.2s;opacity:0}
+.stagger-5{animation-delay:.25s;opacity:0}
+.page{display:none}.page.active{display:block;animation:fadeIn .3s ease}
+
+body::after{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");opacity:.025;pointer-events:none;z-index:9999}
+
+.kanban-card.dragging{opacity:.4;transform:rotate(1deg)}
+.kanban-col-body.drag-over{background:var(--accent-muted);border-radius:var(--radius-sm)}
+
+/* Equipment category headers */
+.equip-cat-header{display:flex;align-items:center;gap:8px;padding:10px 12px 6px;cursor:pointer;user-select:none;border-radius:var(--radius-sm);transition:var(--transition)}
+.equip-cat-header:hover{background:var(--surface-hover)}
+.equip-cat-header .cat-icon{font-size:1rem;width:28px;text-align:center}
+.equip-cat-header .cat-title{font-size:.78rem;font-weight:700;flex:1}
+.equip-cat-header .cat-count{font-size:.62rem;color:var(--text-muted);background:var(--bg);padding:2px 8px;border-radius:10px}
+.equip-cat-header .cat-arrow{transition:transform .2s ease;color:var(--text-muted);font-size:.7rem}
+.equip-cat-header.collapsed .cat-arrow{transform:rotate(-90deg)}
+.equip-cat-body{padding:0 4px 6px;max-height:1000px;overflow:hidden;transition:max-height .3s ease}
+.equip-cat-body.collapsed{max-height:0;padding-bottom:0}
+.equip-progress-mini{width:40px;height:4px;background:var(--bg);border-radius:2px;overflow:hidden;margin-left:6px}
+.equip-progress-mini-fill{height:100%;background:var(--accent);border-radius:2px;transition:width .3s ease}
+
+/* Overall equipment progress */
+.equip-overall{padding:12px 16px;background:var(--bg);border-radius:var(--radius-sm);margin-bottom:14px;border:1px solid var(--border)}
+.equip-overall-label{font-size:.72rem;color:var(--text-muted);margin-bottom:6px;display:flex;justify-content:space-between}
+
+@media(max-width:900px){
+  .sidebar{transform:translateX(100%);width:270px}.sidebar.open{transform:translateX(0)}
+  .main{margin-right:0}.mobile-menu-btn{display:flex!important}
+  .content{padding:18px 14px}.topbar{padding:10px 14px}
+  .form-grid{grid-template-columns:1fr}.grid-2,.grid-main{grid-template-columns:1fr}
+  .stats-grid{grid-template-columns:1fr 1fr}.kanban-col{min-width:250px}
+}
+@media(max-width:600px){.stats-grid{grid-template-columns:1fr}.search-box input{width:140px}}
+@media print{.sidebar,.topbar,.mobile-menu-btn{display:none!important}.main{margin:0!important}}
+</style>
+</head>
+<body>
+
+<!-- ===== SIDEBAR ===== -->
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-header">
+    <div class="sidebar-logo">AVFX</div>
+    <div class="sidebar-brand">
+      <h1>ALIREZAVFX</h1>
+      <span>مدیریت پروژه فیلم‌سازی</span>
+    </div>
+  </div>
+  <nav class="sidebar-nav">
+    <div class="nav-section">
+      <div class="nav-section-title">منوی اصلی</div>
+      <div class="nav-item active" data-page="dashboard" onclick="navigateTo('dashboard')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+        داشبورد
+      </div>
+      <div class="nav-item" data-page="projects" onclick="navigateTo('projects')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 01-2 2H4a2 2 0 01-2-2V5a2 2 0 012-2h5l2 3h9a2 2 0 012 2z"/></svg>
+        پروژه‌ها
+        <span class="nav-badge" id="projectCount">0</span>
+      </div>
+      <div class="nav-item" data-page="tasks" onclick="navigateTo('tasks')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>
+        وظایف
+        <span class="nav-badge" id="taskCount">0</span>
+      </div>
+      <div class="nav-item" data-page="calendar" onclick="navigateTo('calendar')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+        تقویم
+      </div>
+    </div>
+    <div class="nav-section">
+      <div class="nav-section-title">مدیریت</div>
+      <div class="nav-item" data-page="revisions" onclick="navigateTo('revisions')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.12 2.12 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+        اصلاحیه‌ها
+      </div>
+      <div class="nav-item" data-page="equipment" onclick="navigateTo('equipment')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="15" rx="2"/><path d="M16 7V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v3"/><circle cx="12" cy="14.5" r="3"/></svg>
+        تجهیزات
+      </div>
+      <div class="nav-item" data-page="files" onclick="navigateTo('files')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14,2 14,8 20,8"/></svg>
+        فایل‌ها
+      </div>
+      <div class="nav-item" data-page="notes" onclick="navigateTo('notes')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+        یادداشت‌ها
+      </div>
+    </div>
+    <div class="nav-section">
+      <div class="nav-section-title">گزارش و آرشیو</div>
+      <div class="nav-item" data-page="reports" onclick="navigateTo('reports')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 20V10M12 20V4M6 20v-6"/></svg>
+        گزارش‌ها
+      </div>
+      <div class="nav-item" data-page="archive" onclick="navigateTo('archive')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="21 8 21 21 3 21 3 8"/><rect x="1" y="3" width="22" height="5"/><line x1="10" y1="12" x2="14" y2="12"/></svg>
+        آرشیو
+      </div>
+    </div>
+  </nav>
+  <div class="sidebar-footer">
+    <div class="user-avatar">ع‌غ</div>
+    <div style="flex:1;min-width:0">
+      <div style="font-size:.78rem;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">علیرضا غفوری زاده</div>
+      <div style="font-size:.62rem;color:var(--text-muted)">مدیر پروژه</div>
+    </div>
+    <button class="theme-toggle" onclick="toggleTheme()" title="تغییر تم">
+      <svg id="themeIcon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+    </button>
+  </div>
+</aside>
+
+<button class="mobile-menu-btn" onclick="toggleSidebar()" id="menuBtn">☰</button>
+
+<!-- ===== MAIN CONTENT ===== -->
+<div class="main" id="mainContent">
+  <header class="topbar">
+    <div>
+      <div class="topbar-title" id="pageTitle">داشبورد</div>
+      <div class="topbar-breadcrumb" id="pageBreadcrumb">خانه / داشبورد</div>
+    </div>
+    <div class="topbar-actions">
+      <div class="search-box">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+        <input type="text" placeholder="جستجو..." id="globalSearch" onkeyup="handleSearch(event)">
+      </div>
+      <button class="notif-btn" onclick="showToast('اعلان جدیدی وجود ندارد','info')">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/></svg>
+        <span class="dot" id="notifDot" style="display:none"></span>
+      </button>
+      <button class="btn btn-primary" onclick="openNewProjectModal()">
+        <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        پروژه جدید
+      </button>
+    </div>
+  </header>
+
+  <!-- ========== DASHBOARD ========== -->
+  <div class="page active" id="page-dashboard">
+    <div class="content">
+      <div class="stats-grid">
+        <div class="stat-card gold animate-in stagger-1"><div class="stat-icon">🎬</div><div class="stat-value" id="statActive">0</div><div class="stat-label">پروژه‌های فعال</div><div class="stat-change up">در حال اجرا</div></div>
+        <div class="stat-card green animate-in stagger-2"><div class="stat-icon">✅</div><div class="stat-value" id="statDone">0</div><div class="stat-label">تکمیل‌شده</div><div class="stat-change up">+ این ماه</div></div>
+        <div class="stat-card blue animate-in stagger-3"><div class="stat-icon">💰</div><div class="stat-value" id="statIncome">۰</div><div class="stat-label">مجموع درآمد (تومان)</div><div class="stat-change up">کل دریافتی</div></div>
+        <div class="stat-card red animate-in stagger-4"><div class="stat-icon">⏳</div><div class="stat-value" id="statPending">۰</div><div class="stat-label">مطالبات باقیمانده</div><div class="stat-change down">در انتظار واریز</div></div>
+      </div>
+      <div class="grid-main" style="margin-bottom:18px">
+        <div class="panel animate-in stagger-3">
+          <div class="panel-header"><span class="panel-title">پروژه‌های اخیر</span><button class="btn btn-ghost btn-sm" onclick="navigateTo('projects')">همه</button></div>
+          <div class="panel-body" id="recentProjects"><div class="empty-state"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><path d="M22 19a2 2 0 01-2 2H4a2 2 0 01-2-2V5a2 2 0 012-2h5l2 3h9a2 2 0 012 2z"/></svg><h3>هنوز پروژه‌ای ثبت نشده</h3><p>برای شروع، پروژه جدیدی ایجاد کنید</p><button class="btn btn-primary" onclick="openNewProjectModal()">پروژه جدید</button></div></div>
+        </div>
+        <div>
+          <div class="panel animate-in stagger-4" style="margin-bottom:14px">
+            <div class="panel-header"><span class="panel-title">وظایف امروز</span></div>
+            <div class="panel-body" id="todayTasks"><div style="text-align:center;padding:18px;color:var(--text-muted);font-size:.78rem">وظیفه‌ای ندارید</div></div>
+          </div>
+          <div class="panel animate-in stagger-5">
+            <div class="panel-header"><span class="panel-title">فعالیت‌ها</span></div>
+            <div class="panel-body" id="activityFeed"><div class="activity-item"><div class="activity-dot" style="background:var(--accent)"></div><div class="activity-content"><div class="activity-text">به ALIREZAVFX خوش آمدید</div><div class="activity-time">همین الان</div></div></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== PROJECTS ========== -->
+  <div class="page" id="page-projects"><div class="content"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px"><div style="display:flex;gap:6px"><button class="btn btn-secondary btn-sm filter-btn active" onclick="filterProjects('all',this)">همه</button><button class="btn btn-secondary btn-sm filter-btn" onclick="filterProjects('active',this)">فعال</button><button class="btn btn-secondary btn-sm filter-btn" onclick="filterProjects('done',this)">تکمیل شده</button></div><button class="btn btn-primary" onclick="openNewProjectModal()">پروژه جدید</button></div><div id="projectsList"></div></div></div>
+
+  <!-- ========== PROJECT DETAIL ========== -->
+  <div class="page" id="page-project-detail"><div class="content" id="projectDetail"></div></div>
+
+  <!-- ========== TASKS ========== -->
+  <div class="page" id="page-tasks"><div class="content"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px"><div class="tabs" style="border:none;padding:0;margin:0"><div class="tab active" onclick="switchTaskView('kanban',this)">کانبان</div><div class="tab" onclick="switchTaskView('list',this)">لیست</div></div><button class="btn btn-primary btn-sm" onclick="openNewTaskModal()">وظیفه جدید</button></div><div id="tasksContainer"></div></div></div>
+
+  <!-- ========== CALENDAR ========== -->
+  <div class="page" id="page-calendar"><div class="content" id="calendarContainer"></div></div>
+
+  <!-- ========== REVISIONS ========== -->
+  <div class="page" id="page-revisions"><div class="content"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px"><div><h2 style="font-size:1.05rem;font-weight:700;margin-bottom:3px">مدیریت اصلاحیه‌ها</h2><p style="font-size:.72rem;color:var(--text-muted)">پیگیری اصلاحیه‌های پروژه‌ها</p></div><button class="btn btn-primary btn-sm" onclick="openNewRevisionModal()">اصلاحیه جدید</button></div><div id="revisionsContainer"></div></div></div>
+
+  <!-- ========== EQUIPMENT ========== -->
+  <div class="page" id="page-equipment"><div class="content"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px"><div><h2 style="font-size:1.05rem;font-weight:700;margin-bottom:3px">مدیریت تجهیزات</h2><p style="font-size:.72rem;color:var(--text-muted)">چک‌لیست جامع تجهیزات فیلم‌برداری</p></div><div style="display:flex;gap:6px"><select class="form-select" id="eqProjectFilter" style="width:200px;font-size:.78rem" onchange="renderEquipmentPage()"></select><button class="btn btn-primary btn-sm" onclick="openNewEquipmentModal()">افزودن تجهیزات</button></div></div><div id="equipmentContainer"></div></div></div>
+
+  <!-- ========== FILES ========== -->
+  <div class="page" id="page-files"><div class="content"><div style="margin-bottom:18px"><h2 style="font-size:1.05rem;font-weight:700;margin-bottom:3px">مدیریت فایل‌ها</h2><p style="font-size:.72rem;color:var(--text-muted)">فایل‌های پروژه‌ها</p></div><div id="filesContainer"></div></div></div>
+
+  <!-- ========== NOTES ========== -->
+  <div class="page" id="page-notes"><div class="content"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px"><div><h2 style="font-size:1.05rem;font-weight:700;margin-bottom:3px">یادداشت‌ها</h2><p style="font-size:.72rem;color:var(--text-muted)">یادداشت‌ها و نکات</p></div><button class="btn btn-primary btn-sm" onclick="openNewNoteModal()">یادداشت جدید</button></div><div id="notesContainer"></div></div></div>
+
+  <!-- ========== REPORTS ========== -->
+  <div class="page" id="page-reports"><div class="content"><div style="margin-bottom:18px"><h2 style="font-size:1.05rem;font-weight:700;margin-bottom:3px">گزارش‌ها و آمار</h2><p style="font-size:.72rem;color:var(--text-muted)">تحلیل عملکرد و درآمد</p></div><div id="reportsContainer"></div></div></div>
+
+  <!-- ========== ARCHIVE ========== -->
+  <div class="page" id="page-archive"><div class="content"><div style="margin-bottom:18px"><h2 style="font-size:1.05rem;font-weight:700;margin-bottom:3px">آرشیو پروژه‌ها</h2><p style="font-size:.72rem;color:var(--text-muted)">پروژه‌های بسته‌شده</p></div><div id="archiveContainer"></div></div></div>
+</div>
+
+<!-- ===== MODALS ===== -->
+
+<!-- New Project -->
+<div class="modal-overlay" id="newProjectModal">
+  <div class="modal">
+    <div class="modal-header"><div class="modal-title">ایجاد پروژه جدید</div><button class="modal-close" onclick="closeModal('newProjectModal')">×</button></div>
+    <div class="modal-body">
+      <div class="form-grid">
+        <div class="form-group"><label class="form-label">عنوان پروژه *</label><input type="text" class="form-input" id="pTitle" placeholder="مثال: فیلم تبلیغاتی برند آریا"></div>
+        <div class="form-group"><label class="form-label">نوع پروژه</label><select class="form-select" id="pType"><option>فیلم تبلیغاتی</option><option>مستند</option><option>موزیک ویدئو</option><option>فیلم کوتاه</option><option>موشن گرافیک</option><option>تولید محتوای شبکه اجتماعی</option><option>سایر</option></select></div>
+        <div class="form-group"><label class="form-label">نام کارفرما</label><input type="text" class="form-input" id="pClient"></div>
+        <div class="form-group"><label class="form-label">شماره تماس</label><input type="text" class="form-input" id="pPhone" placeholder="0912..."></div>
+        <div class="form-group"><label class="form-label">ایمیل</label><input type="email" class="form-input" id="pEmail" style="direction:ltr;text-align:left"></div>
+        <div class="form-group"><label class="form-label">وضعیت</label><select class="form-select" id="pStatus"><option>در انتظار شروع</option><option>پیش‌تولید</option><option>فیلم‌برداری</option><option>تدوین</option><option>اصلاحیه</option><option>آماده تحویل</option><option>تحویل شده</option></select></div>
+        <div class="form-group"><label class="form-label">مبلغ قرارداد (تومان)</label><input type="number" class="form-input" id="pContract" placeholder="0" style="direction:ltr"></div>
+        <div class="form-group"><label class="form-label">مبلغ دریافتی (تومان)</label><input type="number" class="form-input" id="pPaid" placeholder="0" style="direction:ltr"></div>
+        <div class="form-group full"><label class="form-label">توضیحات</label><textarea class="form-textarea" id="pDesc" placeholder="توضیحات کلی پروژه..."></textarea></div>
+      </div>
+    </div>
+    <div class="modal-footer"><button class="btn btn-primary" onclick="saveProject()">ذخیره پروژه</button><button class="btn btn-secondary" onclick="closeModal('newProjectModal')">انصراف</button></div>
+  </div>
+</div>
+
+<!-- New Task -->
+<div class="modal-overlay" id="newTaskModal">
+  <div class="modal" style="max-width:480px">
+    <div class="modal-header"><div class="modal-title">وظیفه جدید</div><button class="modal-close" onclick="closeModal('newTaskModal')">×</button></div>
+    <div class="modal-body">
+      <div class="form-group"><label class="form-label">عنوان *</label><input type="text" class="form-input" id="tTitle"></div>
+      <div class="form-group"><label class="form-label">توضیحات</label><textarea class="form-textarea" id="tDesc" style="min-height:60px"></textarea></div>
+      <div class="form-group"><label class="form-label">پروژه</label><select class="form-select" id="tProject"></select></div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+        <div class="form-group"><label class="form-label">اولویت</label><select class="form-select" id="tPriority"><option value="high">بالا</option><option value="medium" selected>متوسط</option><option value="low">پایین</option></select></div>
+        <div class="form-group"><label class="form-label">مسئول</label><input type="text" class="form-input" id="tAssignee"></div>
+      </div>
+      <div class="form-group"><label class="form-label">تاریخ سررسید</label><input type="text" class="form-input" id="tDue" placeholder="1404/03/15" style="direction:ltr;text-align:center"></div>
+    </div>
+    <div class="modal-footer"><button class="btn btn-primary" onclick="saveTask()">ذخیره</button><button class="btn btn-secondary" onclick="closeModal('newTaskModal')">انصراف</button></div>
+  </div>
+</div>
+
+<!-- New Equipment (per project) -->
+<div class="modal-overlay" id="newEquipmentModal">
+  <div class="modal" style="max-width:550px">
+    <div class="modal-header"><div class="modal-title">افزودن تجهیزات</div><button class="modal-close" onclick="closeModal('newEquipmentModal')">×</button></div>
+    <div class="modal-body">
+      <div class="form-group"><label class="form-label">پروژه *</label><select class="form-select" id="eProject"></select></div>
+      <div class="form-group"><label class="form-label">دسته‌بندی</label><select class="form-select" id="eCategory">
+        <option>📷 دوربین</option>
+        <option>🔭 لنزها</option>
+        <option>💡 نورپردازی</option>
+        <option>🎙️ صدا و ضبط</option>
+        <option>🎯 تثبیت و حرکت</option>
+        <option>🖥️ مانیتور و نمایش</option>
+        <option>🗄️ ذخیره‌سازی و بکاپ</option>
+        <option>🔋 منبع تغذیه</option>
+        <option>🚁 هلی‌شات و ایریال</option>
+        <option>🎭 گریم و چهره‌پردازی</option>
+        <option>🎨 دکور و صحنه‌آرایی</option>
+        <option>👕 لباس و استایل</option>
+        <option>🖥️ پس‌تولید و تدوین</option>
+        <option>🚐 حمل‌ونقل و لجستیک</option>
+        <option>🔧 ابزار و جانبی</option>
+        <option>📦 سفارشی</option>
+      </select></div>
+      <div class="form-group"><label class="form-label">نام تجهیزات *</label><input type="text" class="form-input" id="eName" placeholder="مثال: Sony A7S III"></div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+        <div class="form-group"><label class="form-label">تعداد</label><input type="number" class="form-input" id="eQty" value="1" min="1" style="direction:ltr"></div>
+        <div class="form-group"><label class="form-label">مسئول تجهیز</label><input type="text" class="form-input" id="eResponsible" placeholder="نام مسئول"></div>
+      </div>
+      <div class="form-group"><label class="form-label">یادداشت</label><input type="text" class="form-input" id="eNote" placeholder="توضیحات اضافی..."></div>
+    </div>
+    <div class="modal-footer"><button class="btn btn-primary" onclick="saveEquipment()">افزودن</button><button class="btn btn-secondary" onclick="closeModal('newEquipmentModal')">انصراف</button></div>
+  </div>
+</div>
+
+<!-- New Revision -->
+<div class="modal-overlay" id="newRevisionModal">
+  <div class="modal" style="max-width:500px">
+    <div class="modal-header"><div class="modal-title">ثبت اصلاحیه</div><button class="modal-close" onclick="closeModal('newRevisionModal')">×</button></div>
+    <div class="modal-body">
+      <div class="form-group"><label class="form-label">پروژه *</label><select class="form-select" id="rProject"></select></div>
+      <div class="form-group"><label class="form-label">عنوان *</label><input type="text" class="form-input" id="rTitle"></div>
+      <div class="form-group"><label class="form-label">شرح</label><textarea class="form-textarea" id="rDesc" style="min-height:70px"></textarea></div>
+      <div class="form-group"><label class="form-label">درخواست‌کننده</label><input type="text" class="form-input" id="rRequester"></div>
+    </div>
+    <div class="modal-footer"><button class="btn btn-primary" onclick="saveRevision()">ثبت</button><button class="btn btn-secondary" onclick="closeModal('newRevisionModal')">انصراف</button></div>
+  </div>
+</div>
+
+<!-- New Note -->
+<div class="modal-overlay" id="newNoteModal">
+  <div class="modal" style="max-width:500px">
+    <div class="modal-header"><div class="modal-title">یادداشت جدید</div><button class="modal-close" onclick="closeModal('newNoteModal')">×</button></div>
+    <div class="modal-body">
+      <div class="form-group"><label class="form-label">پروژه</label><select class="form-select" id="nProject"></select></div>
+      <div class="form-group"><label class="form-label">عنوان *</label><input type="text" class="form-input" id="nTitle"></div>
+      <div class="form-group"><label class="form-label">متن</label><textarea class="form-textarea" id="nContent" style="min-height:100px"></textarea></div>
+    </div>
+    <div class="modal-footer"><button class="btn btn-primary" onclick="saveNote()">ذخیره</button><button class="btn btn-secondary" onclick="closeModal('newNoteModal')">انصراف</button></div>
+  </div>
+</div>
+
+<div class="toast-container" id="toastContainer"></div>
+
+<script>
+// ===================== DATA =====================
+let DATA = {
+  projects:[], tasks:[], equipment:[], revisions:[], notes:[],
+  activities:[], currentFilter:'all', nextProjectCode:1001
+};
+
+function loadData(){const s=localStorage.getItem('avfxData');if(s){try{DATA=JSON.parse(s)}catch(e){}}}
+function saveData(){localStorage.setItem('avfxData',JSON.stringify(DATA))}
+
+// ===================== COMPREHENSIVE FILMMAKING EQUIPMENT DEFAULTS =====================
+function getDefaultEquipment(){
+  return [
+    // ===== 📷 CAMERA =====
+    {id:1,  cat:'📷 دوربین',            name:'دوربین اصلی (A-Cam)',         checked:false, qty:1, responsible:'', note:''},
+    {id:2,  cat:'📷 دوربین',            name:'دوربین دوم (B-Cam)',           checked:false, qty:1, responsible:'', note:''},
+    {id:3,  cat:'📷 دوربین',            name:'دوربین سوم (C-Cam)',           checked:false, qty:1, responsible:'', note:''},
+    {id:4,  cat:'📷 دوربین',            name:'دوربین اکشن / GoPro',          checked:false, qty:1, responsible:'', note:''},
+    {id:5,  cat:'📷 دوربین',            name:'دوربین پشت‌صحنه (BTS)',         checked:false, qty:1, responsible:'', note:''},
+    {id:6,  cat:'📷 دوربین',            name:'کارت حافظه CF / SD',           checked:false, qty:4, responsible:'', note:''},
+    {id:7,  cat:'📷 دوربین',            name:'کارت خوان (Card Reader)',       checked:false, qty:1, responsible:'', note:''},
+    {id:8,  cat:'📷 دوربین',            name:'باتری دوربین',                 checked:false, qty:6, responsible:'', note:''},
+    {id:9,  cat:'📷 دوربین',            name:'شارژر باتری',                  checked:false, qty:2, responsible:'', note:''},
+    {id:10, cat:'📷 دوربین',            name:'آداپتور برق دوربین (DC Coupler)', checked:false, qty:1, responsible:'', note:''},
+    {id:11, cat:'📷 دوربین',            name:'کیف / هاردکیس دوربین',         checked:false, qty:1, responsible:'', note:''},
+    {id:12, cat:'📷 دوربین',            name:'بند دوربین (Strap)',            checked:false, qty:2, responsible:'', note:''},
+    {id:13, cat:'📷 دوربین',            name:'کابل HDMI / SDI',              checked:false, qty:3, responsible:'', note:''},
+    {id:14, cat:'📷 دوربین',            name:'ریموت کنترل / تریگر',          checked:false, qty:1, responsible:'', note:'برای عکاسی تایم‌لپس'},
+
+    // ===== 🔭 LENSES =====
+    {id:20, cat:'🔭 لنزها',             name:'لنز واید (Wide)',              checked:false, qty:1, responsible:'', note:'مثال: 16-35mm'},
+    {id:21, cat:'🔭 لنزها',             name:'لنز نرمال (Standard)',          checked:false, qty:1, responsible:'', note:'مثال: 24-70mm'},
+    {id:22, cat:'🔭 لنزها',             name:'لنز تله‌فوتو (Tele)',           checked:false, qty:1, responsible:'', note:'مثال: 70-200mm'},
+    {id:23, cat:'🔭 لنزها',             name:'لنز پرایم 35mm',               checked:false, qty:1, responsible:'', note:''},
+    {id:24, cat:'🔭 لنزها',             name:'لنز پرایم 50mm',               checked:false, qty:1, responsible:'', note:''},
+    {id:25, cat:'🔭 لنزها',             name:'لنز پرایم 85mm',               checked:false, qty:1, responsible:'', note:'پرتره'},
+    {id:26, cat:'🔭 لنزها',             name:'لنز ماکرو',                    checked:false, qty:1, responsible:'', note:''},
+    {id:27, cat:'🔭 لنزها',             name:'فیلتر ND (متغیر)',              checked:false, qty:1, responsible:'', note:''},
+    {id:28, cat:'🔭 لنزها',             name:'فیلتر Polarizer (CPL)',         checked:false, qty:1, responsible:'', note:''},
+    {id:29, cat:'🔭 لنزها',             name:'فیلتر UV / محافظ لنز',          checked:false, qty:3, responsible:'', note:''},
+    {id:30, cat:'🔭 لنزها',             name:'هود لنز (Lens Hood)',            checked:false, qty:3, responsible:'', note:''},
+    {id:31, cat:'🔭 لنزها',             name:'کیت تمیزکننده لنز',            checked:false, qty:1, responsible:'', note:''},
+    {id:32, cat:'🔭 لنزها',             name:'داپ (Lens Cap) اضافی',          checked:false, qty:4, responsible:'', note:''},
+
+    // ===== 💡 LIGHTING =====
+    {id:40, cat:'💡 نورپردازی',          name:'نور اصلی (Key Light)',          checked:false, qty:1, responsible:'', note:'مثال: Aputure 300d'},
+    {id:41, cat:'💡 نورپردازی',          name:'نور مکمل (Fill Light)',          checked:false, qty:1, responsible:'', note:''},
+    {id:42, cat:'💡 نورپردازی',          name:'نور پشت / ریم‌لایت (Back Light)', checked:false, qty:1, responsible:'', note:''},
+    {id:43, cat:'💡 نورپردازی',          name:'پنل LED',                       checked:false, qty:2, responsible:'', note:'مثال: Aputure MC'},
+    {id:44, cat:'💡 نورپردازی',          name:'نور RGB / رنگی',                checked:false, qty:2, responsible:'', note:'برای افکت و بک‌گراند'},
+    {id:45, cat:'💡 نورپردازی',          name:'رینگ لایت',                     checked:false, qty:1, responsible:'', note:''},
+    {id:46, cat:'💡 نورپردازی',          name:'فلش / اسپیدلایت',              checked:false, qty:2, responsible:'', note:''},
+    {id:47, cat:'💡 نورپردازی',          name:'پایه نور (C-Stand)',            checked:false, qty:4, responsible:'', note:''},
+    {id:48, cat:'💡 نورپردازی',          name:'پایه نور کوچک (Light Stand)',   checked:false, qty:3, responsible:'', note:''},
+    {id:49, cat:'💡 نورپردازی',          name:'سافت‌باکس / اکتاباکس',          checked:false, qty:2, responsible:'', note:''},
+    {id:50, cat:'💡 نورپردازی',          name:'بیوتی دیش (Beauty Dish)',       checked:false, qty:1, responsible:'', note:''},
+    {id:51, cat:'💡 نورپردازی',          name:'رفلکتور ۵ در ۱',                checked:false, qty:1, responsible:'', note:''},
+    {id:52, cat:'💡 نورپردازی',          name:'فلاگ / نگاتیو فیل',             checked:false, qty:2, responsible:'', note:'برای سایه‌اندازی'},
+    {id:53, cat:'💡 نورپردازی',          name:'دیفیوژر / اسکریم',              checked:false, qty:2, responsible:'', note:''},
+    {id:54, cat:'💡 نورپردازی',          name:'گل‌فیلتر / ژل رنگی',            checked:false, qty:1, responsible:'', note:'کیت ژل رنگی'},
+    {id:55, cat:'💡 نورپردازی',          name:'بانس کارت',                     checked:false, qty:2, responsible:'', note:''},
+    {id:56, cat:'💡 نورپردازی',          name:'سیم برق / رابط برق طولانی',      checked:false, qty:3, responsible:'', note:''},
+    {id:57, cat:'💡 نورپردازی',          name:'سندبگ / کیسه شن پایه نور',      checked:false, qty:4, responsible:'', note:''},
+
+    // ===== 🎙️ AUDIO =====
+    {id:60, cat:'🎙️ صدا و ضبط',         name:'میکروفون شات‌گان (Shotgun Mic)', checked:false, qty:1, responsible:'', note:'مثال: Rode NTG5'},
+    {id:61, cat:'🎙️ صدا و ضبط',         name:'لاوالیر / میکروفون یقه‌ای',    checked:false, qty:2, responsible:'', note:'بی‌سیم یا سیمی'},
+    {id:62, cat:'🎙️ صدا و ضبط',         name:'میکروفون هندی / داینامیک',     checked:false, qty:1, responsible:'', note:''},
+    {id:63, cat:'🎙️ صدا و ضبط',         name:'فرستنده و گیرنده بی‌سیم',       checked:false, qty:2, responsible:'', note:'مثال: Rode Wireless Go'},
+    {id:64, cat:'🎙️ صدا و ضبط',         name:'رکوردر صدا (Recorder)',          checked:false, qty:1, responsible:'', note:'مثال: Zoom H6'},
+    {id:65, cat:'🎙️ صدا و ضبط',         name:'هدفون مانیتورینگ',              checked:false, qty:2, responsible:'', note:'Closed-back'},
+    {id:66, cat:'🎙️ صدا و ضبط',         name:'Boom Pole / بوم میکروفون',      checked:false, qty:1, responsible:'', note:''},
+    {id:67, cat:'🎙️ صدا و ضبط',         name:'بادگیر میکروفون (Deadcat)',     checked:false, qty:2, responsible:'', note:'Windscreen'},
+    {id:68, cat:'🎙️ صدا و ضبط',         name:'Shock Mount',                   checked:false, qty:1, responsible:'', note:''},
+    {id:69, cat:'🎙️ صدا و ضبط',         name:'کابل XLR / TRS',               checked:false, qty:4, responsible:'', note:''},
+    {id:70, cat:'🎙️ صدا و ضبط',         name:'آداپتور صدا (XLR to 3.5mm)',    checked:false, qty:1, responsible:'', note:''},
+    {id:71, cat:'🎙️ صدا و ضبط',         name:'کلپر بورد (Clapper Board)',      checked:false, qty:1, responsible:'', note:''},
+    {id:72, cat:'🎙️ صدا و ضبط',         name:'باتری قلمی / شارژی',            checked:false, qty:8, responsible:'', note:'برای تجهیزات بی‌سیم'},
+
+    // ===== 🎯 STABILIZATION & MOVEMENT =====
+    {id:80, cat:'🎯 تثبیت و حرکت',      name:'گیمبال ۳ محوره',                checked:false, qty:1, responsible:'', note:'مثال: DJI RS3'},
+    {id:81, cat:'🎯 تثبیت و حرکت',      name:'سه‌پایه (Tripod)',              checked:false, qty:2, responsible:'', note:''},
+    {id:82, cat:'🎯 تثبیت و حرکت',      name:'هد سه‌پایه (Fluid Head)',       checked:false, qty:1, responsible:'', note:'برای حرکت نرم'},
+    {id:83, cat:'🎯 تثبیت و حرکت',      name:'مونوپاد',                      checked:false, qty:1, responsible:'', note:''},
+    {id:84, cat:'🎯 تثبیت و حرکت',      name:'اسلایدر (Slider)',              checked:false, qty:1, responsible:'', note:''},
+    {id:85, cat:'🎯 تثبیت و حرکت',      name:'جیب / Crane / بازوی متحرک',     checked:false, qty:1, responsible:'', note:''},
+    {id:86, cat:'🎯 تثبیت و حرکت',      name:'لَپ‌تاپ مونت روی سه‌پایه',      checked:false, qty:1, responsible:'', note:'برای مانیتورینگ'},
+    {id:87, cat:'🎯 تثبیت و حرکت',      name:'EasyRig / پشتیبان وزنی',        checked:false, qty:1, responsible:'', note:''},
+    {id:88, cat:'🎯 تثبیت و حرکت',      name:'دالی / چرخ‌های سه‌پایه',        checked:false, qty:1, responsible:'', note:''},
+    {id:89, cat:'🎯 تثبیت و حرکت',      name:'استدیکم (Steadicam)',            checked:false, qty:1, responsible:'', note:''},
+    {id:90, cat:'🎯 تثبیت و حرکت',      name:'سَشَر چرخشی (Lazy Susan)',       checked:false, qty:1, responsible:'', note:'برای چرخش محصول'},
+
+    // ===== 🖥️ MONITOR & DISPLAY =====
+    {id:100,cat:'🖥️ مانیتور و نمایش',   name:'مانیتور فیلد (Field Monitor)',   checked:false, qty:1, responsible:'', note:'مثال: Atomos Ninja'},
+    {id:101,cat:'🖥️ مانیتور و نمایش',   name:'مانیتور دوم (Director Monitor)', checked:false, qty:1, responsible:'', note:'برای کارگردان'},
+    {id:102,cat:'🖥️ مانیتور و نمایش',   name:'رکوردر اکسترنال (Recorder)',    checked:false, qty:1, responsible:'', note:'Atomos / Blackmagic'},
+    {id:103,cat:'🖥️ مانیتور و نمایش',   name:'لپ‌تاپ تدوین',                  checked:false, qty:1, responsible:'', note:''},
+    {id:104,cat:'🖥️ مانیتور و نمایش',   name:'ویو‌فایندر / EVF اکسترنال',     checked:false, qty:1, responsible:'', note:''},
+    {id:105,cat:'🖥️ مانیتور و نمایش',   name:'آرم مانیتور (Monitor Arm)',      checked:false, qty:2, responsible:'', note:'Magic Arm'},
+    {id:106,cat:'🖥️ مانیتور و نمایش',   name:'هود مانیتور (Sun Hood)',         checked:false, qty:2, responsible:'', note:''},
+    {id:107,cat:'🖥️ مانیتور و نمایش',   name:'تلویزیون / پروژکتور پلاتو',     checked:false, qty:1, responsible:'', note:'برای صحنه‌های خاص'},
+
+    // ===== 🗄️ STORAGE & BACKUP =====
+    {id:115,cat:'🗄️ ذخیره‌سازی و بکاپ',  name:'هارد اکسترنال (HDD/SSD)',       checked:false, qty:2, responsible:'', note:'حداقل 2 عدد'},
+    {id:116,cat:'🗄️ ذخیره‌سازی و بکاپ',  name:'هارد SSD پرسرعت',               checked:false, qty:1, responsible:'', note:'برای ضبط مستقیم'},
+    {id:117,cat:'🗄️ ذخیره‌سازی و بکاپ',  name:'کارت خوان USB 3.0',             checked:false, qty:1, responsible:'', note:''},
+    {id:118,cat:'🗄️ ذخیره‌سازی و بکاپ',  name:'هاب USB',                       checked:false, qty:1, responsible:'', note:''},
+    {id:119,cat:'🗄️ ذخیره‌سازی و بکاپ',  name:'کابل‌های اتصال (USB-C/Thunderbolt)',checked:false, qty:3, responsible:'', note:''},
+    {id:120,cat:'🗄️ ذخیره‌سازی و بکاپ',  name:'NAS / سرور بکاپ',               checked:false, qty:1, responsible:'', note:'در صورت نیاز'},
+    {id:121,cat:'🗄️ ذخیره‌سازی و بکاپ',  name:'کیف هارد ( ضد ضربه)',           checked:false, qty:1, responsible:'', note:''},
+
+    // ===== 🔋 POWER =====
+    {id:130,cat:'🔋 منبع تغذیه',         name:'باتری V-Mount / گلدماونت',      checked:false, qty:3, responsible:'', note:''},
+    {id:131,cat:'🔋 منبع تغذیه',         name:'شارژر V-Mount',                 checked:false, qty:1, responsible:'', note:''},
+    {id:132,cat:'🔋 منبع تغذیه',         name:'پاوربانک بزرگ',                checked:false, qty:2, responsible:'', note:'برای تجهیزات کوچک'},
+    {id:133,cat:'🔋 منبع تغذیه',         name:'ژنراتور / موتور برق سیار',      checked:false, qty:1, responsible:'', note:'برای لوکیشن خارجی'},
+    {id:134,cat:'🔋 منبع تغذیه',         name:'داک شارژ چندگانه',              checked:false, qty:1, responsible:'', note:'برای شارژ همزمان'},
+    {id:135,cat:'🔋 منبع تغذیه',         name:'سیم رابط / چندراهی برق',        checked:false, qty:2, responsible:'', note:''},
+    {id:136,cat:'🔋 منبع تغذیه',         name:'اینورتر خودرو (Inverter)',      checked:false, qty:1, responsible:'', note:''},
+
+    // ===== 🚁 DRONE / AERIAL =====
+    {id:140,cat:'🚁 هلی‌شات و ایریال',   name:'هلی‌شات / کوادکوپتر',           checked:false, qty:1, responsible:'', note:'مثال: DJI Mavic 3'},
+    {id:141,cat:'🚁 هلی‌شات و ایریال',   name:'باتری هلی‌شات',                 checked:false, qty:4, responsible:'', note:''},
+    {id:142,cat:'🚁 هلی‌شات و ایریال',   name:'شارژر هلی‌شات',                 checked:false, qty:1, responsible:'', note:''},
+    {id:143,cat:'🚁 هلی‌شات و ایریال',   name:'ND فیلتر هلی‌شات',              checked:false, qty:1, responsible:'', note:'کیت'},
+    {id:144,cat:'🚁 هلی‌شات و ایریال',   name:'کیف حمل هلی‌شات',               checked:false, qty:1, responsible:'', note:''},
+    {id:145,cat:'🚁 هلی‌شات و ایریال',   name:'لایسنس و مجوز پرواز',           checked:false, qty:1, responsible:'', note:'بررسی قوانین محلی'},
+
+    // ===== 🎭 MAKEUP & GROOMING =====
+    {id:150,cat:'🎭 گریم و چهره‌پردازی', name:'کیت گریم پایه',                checked:false, qty:1, responsible:'', note:''},
+    {id:151,cat:'🎭 گریم و چهره‌پردازی', name:'فاندیشن / کرم پایه',            checked:false, qty:1, responsible:'', note:'متناسب با پوست'},
+    {id:152,cat:'🎭 گریم و چهره‌پردازی', name:'پنکیک مات‌کننده (Anti-shine)',   checked:false, qty:1, responsible:'', note:''},
+    {id:153,cat:'🎭 گریم و چهره‌پردازی', name:'پاک‌کننده آرایش',               checked:false, qty:1, responsible:'', note:''},
+    {id:154,cat:'🎭 گریم و چهره‌پردازی', name:'دستمال مرطوب',                  checked:false, qty:2, responsible:'', note:''},
+    {id:155,cat:'🎭 گریم و چهره‌پردازی', name:'آینه گریم با نور',              checked:false, qty:1, responsible:'', note:''},
+    {id:156,cat:'🎭 گریم و چهره‌پردازی', name:'برس و اسفنج گریم',              checked:false, qty:1, responsible:'', note:'کیت'},
+
+    // ===== 🎨 SET DESIGN & PROPS =====
+    {id:160,cat:'🎨 دکور و صحنه‌آرایی', name:'پس‌زمینه (بک‌دراپ)',             checked:false, qty:1, responsible:'', note:'پارچه / کاغذ'},
+    {id:161,cat:'🎨 دکور و صحنه‌آرایی', name:'استند بک‌دراپ',                  checked:false, qty:1, responsible:'', note:''},
+    {id:162,cat:'🎨 دکور و صحنه‌آرایی', name:'پراپ‌ها و دکور اختصاصی پروژه',  checked:false, qty:1, responsible:'', note:'لیست جداگانه'},
+    {id:163,cat:'🎨 دکور و صحنه‌آرایی', name:'چسب / بست / کلیپس',             checked:false, qty:1, responsible:'', note:'کیت ابزار صحنه'},
+    {id:164,cat:'🎨 دکور و صحنه‌آرایی', name:'میز / صندلی صحنه',              checked:false, qty:1, responsible:'', note:'در صورت نیاز'},
+    {id:165,cat:'🎨 دکور و صحنه‌آرایی', name:'پرده سبز (Green Screen)',        checked:false, qty:1, responsible:'', note:''},
+    {id:166,cat:'🎨 دکور و صحنه‌آرایی', name:'کروماکی آبی (Blue Screen)',      checked:false, qty:1, responsible:'', note:'در صورت نیاز'},
+
+    // ===== 👕 WARDROBE & STYLE =====
+    {id:170,cat:'👕 لباس و استایل',      name:'لباس‌های اختصاصی پروژه',        checked:false, qty:1, responsible:'', note:'لیست جداگانه'},
+    {id:171,cat:'👕 لباس و استایل',      name:'چوب‌لباسی و رخت‌آویز',           checked:false, qty:5, responsible:'', note:''},
+    {id:172,cat:'👕 لباس و استایل',      name:'اتو و بخاری لباس',              checked:false, qty:1, responsible:'', note:''},
+    {id:173,cat:'👕 لباس و استایل',      name:'سوزن / نخ / چسب لباس',          checked:false, qty:1, responsible:'', note:'کیت تعمیرات'},
+
+    // ===== 🖥️ POST-PRODUCTION =====
+    {id:180,cat:'🖥️ پس‌تولید و تدوین',   name:'نرم‌افزار تدوین (Premiere/DaVinci)',checked:false, qty:1, responsible:'', note:''},
+    {id:181,cat:'🖥️ پس‌تولید و تدوین',   name:'نرم‌افزار افکت (After Effects)', checked:false, qty:1, responsible:'', note:''},
+    {id:182,cat:'🖥️ پس‌تولید و تدوین',   name:'نرم‌افزار صدا (Audition/ProTools)',checked:false, qty:1, responsible:'', note:''},
+    {id:183,cat:'🖥️ پس‌تولید و تدوین',   name:'نرم‌افزار طراحی (Photoshop)',    checked:false, qty:1, responsible:'', note:''},
+    {id:184,cat:'🖥️ پس‌تولید و تدوین',   name:'فونت‌های اختصاصی فارسی',        checked:false, qty:1, responsible:'', note:''},
+    {id:185,cat:'🖥️ پس‌تولید و تدوین',   name:'موزیک و افکت صوتی (لایسنس)',    checked:false, qty:1, responsible:'', note:'Artlist / Epidemic Sound'},
+    {id:186,cat:'🖥️ پس‌تولید و تدوین',   name:'استوک فوتیج',                   checked:false, qty:1, responsible:'', note:'در صورت نیاز'},
+    {id:187,cat:'🖥️ پس‌تولید و تدوین',   name:'کالر گریدینگ LUTs',             checked:false, qty:1, responsible:'', note:''},
+
+    // ===== 🚐 TRANSPORT & LOGISTICS =====
+    {id:190,cat:'🚐 حمل‌ونقل و لجستیک',  name:'وسیله نقلیه حمل تجهیزات',       checked:false, qty:1, responsible:'', note:''},
+    {id:191,cat:'🚐 حمل‌ونقل و لجستیک',  name:'کیف‌ها و باکس‌های حمل',          checked:false, qty:1, responsible:'', note:'Pelican / Hardcase'},
+    {id:192,cat:'🚐 حمل‌ونقل و لجستیک',  name:'چرخ دستی (Hand Truck)',          checked:false, qty:1, responsible:'', note:''},
+    {id:193,cat:'🚐 حمل‌ونقل و لجستیک',  name:'لیست بار / چک‌لیست حمل',        checked:false, qty:1, responsible:'', note:''},
+
+    // ===== 🔧 TOOLS & ACCESSORIES =====
+    {id:200,cat:'🔧 ابزار و جانبی',      name:'پیچ‌گوشتی و آچار ست',           checked:false, qty:1, responsible:'', note:''},
+    {id:201,cat:'🔧 ابزار و جانبی',      name:'چسب نواری / گافر تیپ',          checked:false, qty:3, responsible:'', note:''},
+    {id:202,cat:'🔧 ابزار و جانبی',      name:'مارکر / نشانگر',                checked:false, qty:2, responsible:'', note:'برای علامت‌گذاری'},
+    {id:203,cat:'🔧 ابزار و جانبی',      name:'کروماکی مارکر',                 checked:false, qty:1, responsible:'', note:'X مارکر'},
+    {id:204,cat:'🔧 ابزار و جانبی',      name:'متر / خط‌کش',                   checked:false, qty:1, responsible:'', note:''},
+    {id:205,cat:'🔧 ابزار و جانبی',      name:'چراغ قوه / نور اضطراری',        checked:false, qty:2, responsible:'', note:''},
+    {id:206,cat:'🔧 ابزار و جانبی',      name:'دستکش کار',                     checked:false, qty:2, responsible:'', note:''},
+    {id:207,cat:'🔧 ابزار و جانبی',      name:'جعبه کمک‌های اولیه',             checked:false, qty:1, responsible:'', note:''},
+    {id:208,cat:'🔧 ابزار و جانبی',      name:'چتر / سایبان',                  checked:false, qty:1, responsible:'', note:'برای محافظت تجهیزات'},
+    {id:209,cat:'🔧 ابزار و جانبی',      name:'پتو / پد محافظ تجهیزات',        checked:false, qty:2, responsible:'', note:''},
+    {id:210,cat:'🔧 ابزار و جانبی',      name:'پایه تلفن / گوشی',              checked:false, qty:1, responsible:'', note:'برای تلپرامپتر'},
+  ];
+}
+
+// ===================== HELPERS =====================
+function toPersianNum(n){if(n==null)return'۰';const d=['۰','۱','۲','۳','۴','۵','۶','۷','۸','۹'];return String(n).replace(/\d/g,c=>d[c])}
+function formatMoney(n){if(!n)return'۰';return toPersianNum(Number(n).toLocaleString('en-US'))}
+function generateCode(){const c=`AVFX-${DATA.nextProjectCode}`;DATA.nextProjectCode++;saveData();return c}
+function getPersianDate(){const d=new Date(),gd=d.getDate(),gm=d.getMonth()+1,gy=d.getFullYear();let jy,jm,jd;if(gy>1600){jy=979;gy-=1600}else{jy=0;gy-=621}let gy2=(gm>2)?(gy+1):gy;let days=365*gy+Math.floor((gy2+3)/4)-Math.floor((gy2+99)/100)+Math.floor((gy2+399)/400)-80+gd+[0,31,59,90,120,151,181,212,243,273,304,334][gm-1];jy+=33*Math.floor(days/12053);days%=12053;jy+=4*Math.floor(days/1461);days%=1461;if(days>365){jy+=Math.floor((days-1)/365);days=(days-1)%365}const jm2=[31,31,31,31,31,31,30,30,30,30,30,29];for(let i=0;i<12;i++){if(days<jm2[i]){jm=i+1;jd=days+1;break}days-=jm2[i]}return`${jy}/${String(jm).padStart(2,'0')}/${String(jd).padStart(2,'0')}`}
+function statusBadge(s){const m={'در انتظار شروع':'badge-muted','پیش‌تولید':'badge-progress','فیلم‌برداری':'badge-accent','تدوین':'badge-progress','اصلاحیه':'badge-danger','آماده تحویل':'badge-pending','تحویل شده':'badge-done','بسته شده':'badge-muted','آرشیو شده':'badge-muted','انجام شده':'badge-done','در حال انجام':'badge-progress','در انتظار':'badge-pending'};return`<span class="badge ${m[s]||'badge-muted'}">${s}</span>`}
+
+// ===================== NAVIGATION =====================
+let currentPage='dashboard';
+function navigateTo(page){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
+  const el=document.getElementById(`page-${page}`);if(el)el.classList.add('active');
+  const nav=document.querySelector(`.nav-item[data-page="${page}"]`);if(nav)nav.classList.add('active');
+  const t={'dashboard':['داشبورد','خانه / داشبورد'],'projects':['پروژه‌ها','خانه / پروژه‌ها'],'project-detail':['جزئیات پروژه','خانه / پروژه‌ها / جزئیات'],'tasks':['وظایف','خانه / وظایف'],'calendar':['تقویم','خانه / تقویم'],'revisions':['اصلاحیه‌ها','خانه / اصلاحیه‌ها'],'equipment':['تجهیزات','خانه / تجهیزات'],'files':['فایل‌ها','خانه / فایل‌ها'],'notes':['یادداشت‌ها','خانه / یادداشت‌ها'],'reports':['گزارش‌ها','خانه / گزارش‌ها'],'archive':['آرشیو','خانه / آرشیو']};
+  if(t[page]){document.getElementById('pageTitle').textContent=t[page][0];document.getElementById('pageBreadcrumb').textContent=t[page][1]}
+  currentPage=page;renderPage(page);document.getElementById('sidebar').classList.remove('open');
+}
+function toggleSidebar(){document.getElementById('sidebar').classList.toggle('open')}
+
+// ===================== THEME =====================
+function toggleTheme(){
+  const isLight=document.documentElement.getAttribute('data-theme')==='light';
+  document.documentElement.setAttribute('data-theme',isLight?'':'light');
+  localStorage.setItem('avfxTheme',isLight?'dark':'light');
+  const ic=document.getElementById('themeIcon');
+  ic.innerHTML=isLight?'<path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/>':'<circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>';
+}
+
+// ===================== MODALS =====================
+function openModal(id){document.getElementById(id).classList.add('show')}
+function closeModal(id){document.getElementById(id).classList.remove('show')}
+function populateProjectSelect(sid){const s=document.getElementById(sid);s.innerHTML='<option value="">— انتخاب پروژه —</option>';DATA.projects.filter(p=>p.status!=='آرشیو شده'&&p.status!=='بسته شده').forEach(p=>{s.innerHTML+=`<option value="${p.id}">${p.title} (${p.code})</option>`})}
+
+function openNewProjectModal(){['pTitle','pClient','pPhone','pEmail','pDesc','pContract','pPaid'].forEach(id=>document.getElementById(id).value='');document.getElementById('pType').value='فیلم تبلیغاتی';document.getElementById('pStatus').value='در انتظار شروع';openModal('newProjectModal')}
+function openNewTaskModal(){['tTitle','tDesc','tAssignee','tDue'].forEach(id=>document.getElementById(id).value='');document.getElementById('tPriority').value='medium';populateProjectSelect('tProject');openModal('newTaskModal')}
+function openNewEquipmentModal(){
+  document.getElementById('eName').value='';
+  document.getElementById('eCategory').value='📷 دوربین';
+  document.getElementById('eQty').value='1';
+  document.getElementById('eResponsible').value='';
+  document.getElementById('eNote').value='';
+  populateProjectSelect('eProject');
+  openModal('newEquipmentModal');
+}
+function openNewRevisionModal(){['rTitle','rDesc','rRequester'].forEach(id=>document.getElementById(id).value='');populateProjectSelect('rProject');openModal('newRevisionModal')}
+function openNewNoteModal(){['nTitle','nContent'].forEach(id=>document.getElementById(id).value='');populateProjectSelect('nProject');openModal('newNoteModal')}
+
+// ===================== TOAST & ACTIVITY =====================
+function showToast(msg,type='info'){const c=document.getElementById('toastContainer'),t=document.createElement('div');t.className=`toast ${type}`;t.textContent=msg;c.appendChild(t);setTimeout(()=>{t.style.opacity='0';setTimeout(()=>t.remove(),300)},3000)}
+function addActivity(text,color='var(--accent)'){DATA.activities.unshift({text,time:new Date().toLocaleTimeString('fa-IR',{hour:'2-digit',minute:'2-digit'}),color});if(DATA.activities.length>20)DATA.activities.pop();saveData()}
+
+// ===================== CRUD: PROJECTS =====================
+function saveProject(){
+  const title=document.getElementById('pTitle').value.trim();if(!title){showToast('عنوان الزامی است','error');return}
+  const contract=Number(document.getElementById('pContract').value)||0,paid=Number(document.getElementById('pPaid').value)||0;
+  const p={id:Date.now(),code:generateCode(),title,type:document.getElementById('pType').value,client:document.getElementById('pClient').value.trim(),phone:document.getElementById('pPhone').value.trim(),email:document.getElementById('pEmail').value.trim(),status:document.getElementById('pStatus').value,contract,paid,remaining:contract-paid,description:document.getElementById('pDesc').value.trim(),createdAt:getPersianDate(),progress:0,archived:false};
+  // Initialize with comprehensive filmmaking equipment defaults
+  p.equipment = getDefaultEquipment();
+  DATA.projects.push(p);addActivity(`پروژه «${title}» (${p.code}) ثبت شد`);saveData();closeModal('newProjectModal');showToast('پروژه با چک‌لیست تجهیزات جامع ثبت شد','success');renderAll();
+}
+function deleteProject(id){if(!confirm('حذف پروژه؟'))return;const p=DATA.projects.find(x=>x.id===id);DATA.projects=DATA.projects.filter(x=>x.id!==id);DATA.tasks=DATA.tasks.filter(t=>t.projectId!==id);DATA.revisions=DATA.revisions.filter(r=>r.projectId!==id);addActivity(`پروژه «${p?.title}» حذف شد`,'var(--danger)');saveData();showToast('حذف شد','info');renderAll();if(currentPage==='project-detail')navigateTo('projects')}
+function archiveProject(id){const p=DATA.projects.find(x=>x.id===id);if(p){p.status='آرشیو شده';p.archived=true}addActivity(`پروژه «${p?.title}» آرشیو شد`);saveData();showToast('آرشیو شد','success');renderAll()}
+function updateProjectProgress(id){const p=DATA.projects.find(x=>x.id===id);if(!p)return;const m={'در انتظار شروع':0,'پیش‌تولید':15,'فیلم‌برداری':35,'تدوین':60,'اصلاحیه':75,'آماده تحویل':90,'تحویل شده':100,'بسته شده':100,'آرشیو شده':100};p.progress=m[p.status]||0}
+
+// ===================== CRUD: TASKS =====================
+function saveTask(){const title=document.getElementById('tTitle').value.trim();if(!title){showToast('عنوان الزامی','error');return}DATA.tasks.push({id:Date.now(),title,description:document.getElementById('tDesc').value.trim(),projectId:document.getElementById('tProject').value?Number(document.getElementById('tProject').value):null,priority:document.getElementById('tPriority').value,assignee:document.getElementById('tAssignee').value.trim(),dueDate:document.getElementById('tDue').value.trim(),status:'در انتظار',createdAt:getPersianDate()});addActivity(`وظیفه «${title}» ایجاد شد`);saveData();closeModal('newTaskModal');showToast('وظیفه ثبت شد','success');renderAll()}
+function updateTaskStatus(id,s){const t=DATA.tasks.find(x=>x.id===id);if(t)t.status=s;saveData();renderAll()}
+function deleteTask(id){DATA.tasks=DATA.tasks.filter(x=>x.id!==id);saveData();renderAll()}
+
+// ===================== CRUD: EQUIPMENT (PER PROJECT) =====================
+function saveEquipment(){
+  const name=document.getElementById('eName').value.trim();if(!name){showToast('نام تجهیزات الزامی','error');return}
+  const pid=Number(document.getElementById('eProject').value);if(!pid){showToast('انتخاب پروژه الزامی','error');return}
+  const p=DATA.projects.find(x=>x.id===pid);if(!p)return;
+  if(!p.equipment)p.equipment=[];
+  p.equipment.push({
+    id:Date.now(),
+    cat:document.getElementById('eCategory').value,
+    name,
+    checked:false,
+    qty: Number(document.getElementById('eQty').value)||1,
+    responsible: document.getElementById('eResponsible').value.trim(),
+    note: document.getElementById('eNote').value.trim()
+  });
+  addActivity(`تجهیز «${name}» به پروژه «${p.title}» اضافه شد`);saveData();closeModal('newEquipmentModal');showToast('تجهیزات اضافه شد','success');renderAll();
+}
+function toggleEquipment(pid,eid){const p=DATA.projects.find(x=>x.id===pid);if(!p||!p.equipment)return;const e=p.equipment.find(x=>x.id===eid);if(e)e.checked=!e.checked;saveData();if(currentPage==='project-detail')viewProject(pid);else if(currentPage==='equipment')renderEquipmentPage();else renderAll()}
+function deleteEquipment(pid,eid){const p=DATA.projects.find(x=>x.id===pid);if(!p)return;p.equipment=(p.equipment||[]).filter(x=>x.id!==eid);saveData();if(currentPage==='project-detail')viewProject(pid);else if(currentPage==='equipment')renderEquipmentPage();else renderAll()}
+
+// ===================== CRUD: REVISIONS =====================
+function saveRevision(){const title=document.getElementById('rTitle').value.trim(),pid=Number(document.getElementById('rProject').value);if(!title){showToast('عنوان الزامی','error');return}if(!pid){showToast('پروژه الزامی','error');return}const rn=DATA.revisions.filter(r=>r.projectId===pid).length+1;DATA.revisions.push({id:Date.now(),projectId:pid,number:rn,title,description:document.getElementById('rDesc').value.trim(),requester:document.getElementById('rRequester').value.trim(),status:'در انتظار',createdAt:getPersianDate()});const p=DATA.projects.find(x=>x.id===pid);addActivity(`اصلاحیه #${rn} برای «${p?.title}»`);saveData();closeModal('newRevisionModal');showToast('اصلاحیه ثبت شد','success');renderAll()}
+function updateRevisionStatus(id,s){const r=DATA.revisions.find(x=>x.id===id);if(r)r.status=s;saveData();renderRevisions()}
+function deleteRevision(id){DATA.revisions=DATA.revisions.filter(x=>x.id!==id);saveData();renderRevisions()}
+
+// ===================== CRUD: NOTES =====================
+function saveNote(){const title=document.getElementById('nTitle').value.trim();if(!title){showToast('عنوان الزامی','error');return}DATA.notes.push({id:Date.now(),projectId:document.getElementById('nProject').value?Number(document.getElementById('nProject').value):null,title,content:document.getElementById('nContent').value.trim(),createdAt:getPersianDate()});addActivity(`یادداشت «${title}»`);saveData();closeModal('newNoteModal');showToast('یادداشت ذخیره شد','success');renderAll()}
+function deleteNote(id){DATA.notes=DATA.notes.filter(x=>x.id!==id);saveData();renderNotes()}
+
+// ===================== SEARCH =====================
+function handleSearch(e){const q=e.target.value.trim().toLowerCase();if(!q){renderPage(currentPage);return}if(currentPage==='projects'||currentPage==='dashboard'){const f=DATA.projects.filter(p=>p.title.includes(q)||p.client.includes(q)||p.code.toLowerCase().includes(q));renderProjectsList(f)}}
+
+// ===================== RENDER ALL =====================
+function renderAll(){updateStats();renderPage(currentPage);updateBadges()}
+function updateBadges(){document.getElementById('projectCount').textContent=DATA.projects.filter(p=>!p.archived&&p.status!=='بسته شده').length;document.getElementById('taskCount').textContent=DATA.tasks.filter(t=>t.status!=='انجام شده').length;document.getElementById('notifDot').style.display=DATA.revisions.filter(r=>r.status!=='انجام شده').length>0?'block':'none'}
+function updateStats(){const a=DATA.projects.filter(p=>!p.archived&&p.status!=='بسته شده'&&p.status!=='تحویل شده'&&p.status!=='آرشیو شده').length,d=DATA.projects.filter(p=>p.status==='تحویل شده'||p.status==='بسته شده').length,ti=DATA.projects.reduce((s,p)=>s+(p.paid||0),0),tp=DATA.projects.reduce((s,p)=>s+(p.remaining||0),0);document.getElementById('statActive').textContent=toPersianNum(a);document.getElementById('statDone').textContent=toPersianNum(d);document.getElementById('statIncome').textContent=formatMoney(ti);document.getElementById('statPending').textContent=formatMoney(tp)}
+
+function renderPage(page){
+  switch(page){
+    case 'dashboard':renderDashboard();break;case 'projects':renderProjects();break;case 'tasks':renderTasks();break;
+    case 'calendar':renderCalendar();break;case 'revisions':renderRevisions();break;case 'equipment':renderEquipmentPage();break;case 'files':renderFiles();break;
+    case 'notes':renderNotes();break;case 'reports':renderReports();break;case 'archive':renderArchive();break;
+  }
+}
+
+// ===================== DASHBOARD =====================
+function renderDashboard(){
+  const rc=document.getElementById('recentProjects'),recent=DATA.projects.filter(p=>!p.archived).slice(-5).reverse();
+  rc.innerHTML=recent.length?recent.map(p=>projectCardMini(p)).join(''):'<div class="empty-state"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><path d="M22 19a2 2 0 01-2 2H4a2 2 0 01-2-2V5a2 2 0 012-2h5l2 3h9a2 2 0 012 2z"/></svg><h3>هنوز پروژه‌ای نیست</h3><p>پروژه جدید ایجاد کنید</p><button class="btn btn-primary" onclick="openNewProjectModal()">پروژه جدید</button></div>';
+  const tc=document.getElementById('todayTasks'),pt=DATA.tasks.filter(t=>t.status!=='انجام شده').slice(0,5);
+  tc.innerHTML=pt.length?pt.map(t=>`<div style="display:flex;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid var(--border)"><div class="kanban-card-priority ${t.priority}"></div><div style="flex:1;font-size:.78rem;font-weight:500">${t.title}</div>${statusBadge(t.status)}</div>`).join(''):'<div style="text-align:center;padding:18px;color:var(--text-muted);font-size:.78rem">وظیفه‌ای نیست</div>';
+  const ac=document.getElementById('activityFeed');
+  ac.innerHTML=DATA.activities.length?DATA.activities.slice(0,6).map(a=>`<div class="activity-item"><div class="activity-dot" style="background:${a.color}"></div><div class="activity-content"><div class="activity-text">${a.text}</div><div class="activity-time">${a.time}</div></div></div>`).join(''):'<div style="text-align:center;padding:18px;color:var(--text-muted);font-size:.78rem">فعالیتی نیست</div>';
+}
+
+function projectCardMini(p){
+  updateProjectProgress(p.id);
+  // Calculate equipment progress
+  const eq = p.equipment || [];
+  const eqChecked = eq.filter(e=>e.checked).length;
+  const eqTotal = eq.length;
+  const eqPct = eqTotal > 0 ? Math.round(eqChecked/eqTotal*100) : 0;
+  return`<div class="project-card" onclick="viewProject(${p.id})"><div class="project-card-header"><div><div class="project-card-title">${p.title}</div><div class="project-card-code">${p.code}</div></div>${statusBadge(p.status)}</div><div class="project-card-meta"><span>🏢 ${p.client||'—'}</span><span>🎬 ${p.type}</span><span>💰 ${formatMoney(p.contract)}</span><span>🔧 ${toPersianNum(eqChecked)}/${toPersianNum(eqTotal)} تجهیز</span></div><div class="project-progress"><div class="progress-label"><span>پیشرفت</span><span>${toPersianNum(p.progress)}٪</span></div><div class="progress-bar"><div class="progress-fill" style="width:${p.progress}%"></div></div></div></div>`;
+}
+
+// ===================== PROJECTS LIST =====================
+function renderProjects(){let f=DATA.projects.filter(p=>!p.archived);if(DATA.currentFilter==='active')f=f.filter(p=>p.status!=='تحویل شده'&&p.status!=='بسته شده');if(DATA.currentFilter==='done')f=f.filter(p=>p.status==='تحویل شده'||p.status==='بسته شده');renderProjectsList(f)}
+function renderProjectsList(list){const c=document.getElementById('projectsList');c.innerHTML=list.length?list.map(p=>projectCardMini(p)).join(''):'<div class="empty-state"><h3>پروژه‌ای یافت نشد</h3><button class="btn btn-primary" onclick="openNewProjectModal()">پروژه جدید</button></div>'}
+function filterProjects(f,btn){DATA.currentFilter=f;document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));if(btn)btn.classList.add('active');renderProjects()}
+
+// ===================== EQUIPMENT PAGE (GLOBAL VIEW) =====================
+function renderEquipmentPage(){
+  // Populate filter dropdown
+  const filterEl = document.getElementById('eqProjectFilter');
+  const currentVal = filterEl.value;
+  filterEl.innerHTML = '<option value="all">همه پروژه‌ها</option>';
+  DATA.projects.filter(p=>!p.archived).forEach(p => {
+    filterEl.innerHTML += `<option value="${p.id}">${p.title}</option>`;
+  });
+  if(currentVal && [...filterEl.options].some(o=>o.value===currentVal)) filterEl.value = currentVal;
+
+  const container = document.getElementById('equipmentContainer');
+  const filterVal = filterEl.value;
+
+  let projectsToShow;
+  if(filterVal === 'all') {
+    projectsToShow = DATA.projects.filter(p=>!p.archived);
+  } else {
+    projectsToShow = DATA.projects.filter(p=>p.id === Number(filterVal));
+  }
+
+  if(!projectsToShow.length) {
+    container.innerHTML = '<div class="empty-state"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><rect x="2" y="7" width="20" height="15" rx="2"/><path d="M16 7V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v3"/><circle cx="12" cy="14.5" r="3"/></svg><h3>تجهیزاتی ثبت نشده</h3><p>ابتدا پروژه ایجاد کنید یا تجهیزات اضافه نمایید</p><button class="btn btn-primary" onclick="openNewEquipmentModal()">افزودن تجهیزات</button></div>';
+    return;
+  }
+
+  let html = '';
+  projectsToShow.forEach(p => {
+    const eq = p.equipment || [];
+    const total = eq.length;
+    const checked = eq.filter(e=>e.checked).length;
+    const pct = total > 0 ? Math.round(checked/total*100) : 0;
+    const cats = [...new Set(eq.map(e=>e.cat))];
+
+    html += `
+    <div class="panel" style="margin-bottom:18px">
+      <div class="panel-header">
+        <span class="panel-title">🎬 ${p.title} <span style="font-size:.65rem;color:var(--text-muted);font-weight:400">${p.code}</span></span>
+        <div style="display:flex;align-items:center;gap:10px">
+          <span style="font-size:.72rem;color:var(--text-muted)">${toPersianNum(checked)}/${toPersianNum(total)} تجهیز آماده</span>
+          ${statusBadge(p.status)}
+          <button class="btn btn-ghost btn-sm" onclick="viewProject(${p.id})">مشاهده پروژه</button>
+        </div>
+      </div>
+      <div class="panel-body">
+        <div class="equip-overall">
+          <div class="equip-overall-label"><span>پیشرفت کل تجهیزات</span><span style="font-weight:700;color:var(--accent)">${toPersianNum(pct)}٪</span></div>
+          <div class="progress-bar" style="height:8px"><div class="progress-fill" style="width:${pct}%"></div></div>
+        </div>
+        ${cats.map(cat => {
+          const items = eq.filter(e=>e.cat===cat);
+          const catChecked = items.filter(e=>e.checked).length;
+          const catPct = items.length > 0 ? Math.round(catChecked/items.length*100) : 0;
+          const catId = `cat-${p.id}-${cat.replace(/[^a-zA-Z0-9]/g,'')}`;
+          return `
+          <div style="margin-bottom:4px">
+            <div class="equip-cat-header" onclick="toggleEquipCat('${catId}',this)">
+              <span class="cat-icon">${cat.split(' ')[0]}</span>
+              <span class="cat-title">${cat}</span>
+              <div class="equip-progress-mini"><div class="equip-progress-mini-fill" style="width:${catPct}%"></div></div>
+              <span class="cat-count">${toPersianNum(catChecked)}/${toPersianNum(items.length)}</span>
+              <span class="cat-arrow">▾</span>
+            </div>
+            <div class="equip-cat-body" id="${catId}">
+              ${items.map(item => `
+                <div class="checklist-item ${item.checked?'checked':''}" onclick="toggleEquipment(${p.id},${item.id})" style="padding:7px 12px 7px 40px">
+                  <div class="check-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div>
+                  <span class="checklist-text" style="flex:1">${item.name}</span>
+                  ${item.qty>1?`<span style="font-size:.6rem;background:var(--bg);padding:2px 6px;border-radius:8px;color:var(--text-muted)">×${toPersianNum(item.qty)}</span>`:''}
+                  ${item.responsible?`<span style="font-size:.6rem;color:var(--accent);margin-right:8px">👤 ${item.responsible}</span>`:''}
+                  ${item.note?`<span style="font-size:.6rem;color:var(--text-muted);margin-right:8px;max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="${item.note}">📝 ${item.note}</span>`:''}
+                  <button class="btn btn-ghost btn-sm" style="padding:2px 5px;color:var(--danger);font-size:.65rem" onclick="event.stopPropagation();deleteEquipment(${p.id},${item.id})">✕</button>
+                </div>
+              `).join('')}
+            </div>
+          </div>`;
+        }).join('')}
+      </div>
+    </div>`;
+  });
+
+  container.innerHTML = html;
+}
+
+function toggleEquipCat(catId, headerEl) {
+  const body = document.getElementById(catId);
+  if(!body) return;
+  body.classList.toggle('collapsed');
+  headerEl.classList.toggle('collapsed');
+}
+
+// ===================== PROJECT DETAIL =====================
+function viewProject(id){
+  const p=DATA.projects.find(x=>x.id===id);if(!p)return;
+  updateProjectProgress(p.id);
+  const pt=DATA.tasks.filter(t=>t.projectId===id),pr=DATA.revisions.filter(r=>r.projectId===id),pn=DATA.notes.filter(n=>n.projectId===id),eq=p.equipment||[];
+  const eqCats=[...new Set(eq.map(e=>e.cat))];
+  const eqTotal=eq.length, eqChecked=eq.filter(e=>e.checked).length, eqPct=eqTotal>0?Math.round(eqChecked/eqTotal*100):0;
+
+  document.getElementById('projectDetail').innerHTML=`
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:22px;flex-wrap:wrap;gap:12px">
+      <div>
+        <button class="btn btn-ghost btn-sm" onclick="navigateTo('projects')" style="margin-bottom:6px">← بازگشت</button>
+        <h2 style="font-size:1.25rem;font-weight:800;margin-bottom:4px">${p.title}</h2>
+        <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+          <span style="font-size:.72rem;color:var(--text-muted);font-family:'Orbitron',monospace;direction:ltr">${p.code}</span>
+          ${statusBadge(p.status)}<span class="badge badge-accent">${p.type}</span>
+        </div>
+      </div>
+      <div style="display:flex;gap:6px">
+        <button class="btn btn-secondary btn-sm" onclick="archiveProject(${p.id})">آرشیو</button>
+        <button class="btn btn-danger btn-sm" onclick="deleteProject(${p.id})">حذف</button>
+      </div>
+    </div>
+
+    <div class="stats-grid" style="grid-template-columns:repeat(auto-fit,minmax(170px,1fr));margin-bottom:22px">
+      <div class="stat-card gold" style="padding:14px"><div style="font-size:.68rem;color:var(--text-muted);margin-bottom:3px">قرارداد</div><div style="font-size:1.15rem;font-weight:700">${formatMoney(p.contract)}</div><div style="font-size:.62rem;color:var(--text-muted)">تومان</div></div>
+      <div class="stat-card green" style="padding:14px"><div style="font-size:.68rem;color:var(--text-muted);margin-bottom:3px">دریافتی</div><div style="font-size:1.15rem;font-weight:700;color:var(--success)">${formatMoney(p.paid)}</div><div style="font-size:.62rem;color:var(--text-muted)">تومان</div></div>
+      <div class="stat-card red" style="padding:14px"><div style="font-size:.68rem;color:var(--text-muted);margin-bottom:3px">باقیمانده</div><div style="font-size:1.15rem;font-weight:700;color:var(--danger)">${formatMoney(p.remaining)}</div><div style="font-size:.62rem;color:var(--text-muted)">تومان</div></div>
+      <div class="stat-card blue" style="padding:14px"><div style="font-size:.68rem;color:var(--text-muted);margin-bottom:3px">پیشرفت</div><div style="font-size:1.15rem;font-weight:700;color:var(--info)">${toPersianNum(p.progress)}٪</div></div>
+    </div>
+
+    <div class="grid-2">
+      <div>
+        <div class="panel" style="margin-bottom:14px"><div class="panel-header"><span class="panel-title">اطلاعات</span></div><div class="panel-body"><div style="display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:.78rem"><span style="color:var(--text-muted)">کارفرما:</span><span>${p.client||'—'}</span><span style="color:var(--text-muted)">تلفن:</span><span style="direction:ltr">${p.phone||'—'}</span><span style="color:var(--text-muted)">ایمیل:</span><span style="direction:ltr">${p.email||'—'}</span><span style="color:var(--text-muted)">تاریخ ثبت:</span><span>${p.createdAt}</span></div>${p.description?`<div style="margin-top:10px;padding-top:10px;border-top:1px solid var(--border);font-size:.78rem;color:var(--text-secondary);line-height:1.8">${p.description}</div>`:''}</div></div>
+
+        <!-- COMPREHENSIVE EQUIPMENT CHECKLIST -->
+        <div class="panel" style="margin-bottom:14px">
+          <div class="panel-header">
+            <span class="panel-title">چک‌لیست تجهیزات (${toPersianNum(eqChecked)}/${toPersianNum(eqTotal)})</span>
+            <button class="btn btn-primary btn-sm" onclick="addEquipmentToProject(${p.id})">افزودن تجهیز</button>
+          </div>
+          <div class="panel-body">
+            <div class="equip-overall">
+              <div class="equip-overall-label"><span>آماده‌سازی تجهیزات</span><span style="font-weight:700;color:var(--accent)">${toPersianNum(eqPct)}٪</span></div>
+              <div class="progress-bar" style="height:7px"><div class="progress-fill" style="width:${eqPct}%"></div></div>
+            </div>
+            ${eq.length===0?'<div style="text-align:center;padding:14px;color:var(--text-muted);font-size:.78rem">تجهیزاتی ثبت نشده</div>':
+            eqCats.map(cat=>{
+              const items=eq.filter(e=>e.cat===cat);
+              const checked=items.filter(e=>e.checked).length;
+              const catPct=items.length>0?Math.round(checked/items.length*100):0;
+              const catId=`detail-cat-${p.id}-${cat.replace(/[^a-zA-Z0-9]/g,'')}`;
+              return`<div style="margin-bottom:6px"><div class="equip-cat-header" onclick="toggleEquipCat('${catId}',this)"><span class="cat-icon">${cat.split(' ')[0]}</span><span class="cat-title">${cat}</span><div class="equip-progress-mini"><div class="equip-progress-mini-fill" style="width:${catPct}%"></div></div><span class="cat-count">${toPersianNum(checked)}/${toPersianNum(items.length)}</span><span class="cat-arrow">▾</span></div><div class="equip-cat-body" id="${catId}">${items.map(item=>`<div class="checklist-item ${item.checked?'checked':''}" onclick="toggleEquipment(${p.id},${item.id})" style="padding:7px 12px 7px 40px"><div class="check-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div><span class="checklist-text" style="flex:1">${item.name}</span>${item.qty>1?`<span style="font-size:.6rem;background:var(--bg);padding:2px 6px;border-radius:8px;color:var(--text-muted)">×${toPersianNum(item.qty)}</span>`:''}${item.responsible?`<span style="font-size:.6rem;color:var(--accent);margin-right:8px">👤 ${item.responsible}</span>`:''}<button class="btn btn-ghost btn-sm" style="padding:2px 5px;color:var(--danger);font-size:.65rem" onclick="event.stopPropagation();deleteEquipment(${p.id},${item.id})">✕</button></div>`).join('')}</div></div>`;
+            }).join('')}
+          </div>
+        </div>
+
+        <!-- REVISIONS -->
+        <div class="panel"><div class="panel-header"><span class="panel-title">اصلاحیه‌ها (${toPersianNum(pr.length)})</span></div><div class="panel-body">${pr.length===0?'<div style="text-align:center;padding:14px;color:var(--text-muted);font-size:.78rem">بدون اصلاحیه</div>':pr.map(r=>`<div class="revision-card"><div class="revision-header"><span class="revision-num">#${toPersianNum(r.number)}</span><select style="background:var(--bg);border:1px solid var(--border);border-radius:var(--radius-xs);color:var(--text);font-family:inherit;font-size:.68rem;padding:3px 6px" onchange="updateRevisionStatus(${r.id},this.value)"><option value="در انتظار" ${r.status==='در انتظار'?'selected':''}>در انتظار</option><option value="در حال انجام" ${r.status==='در حال انجام'?'selected':''}>در حال انجام</option><option value="انجام شده" ${r.status==='انجام شده'?'selected':''}>انجام شده</option></select></div><div class="revision-title">${r.title}</div>${r.description?`<div class="revision-desc">${r.description}</div>`:''}<div class="revision-meta"><span>📅 ${r.createdAt}</span>${r.requester?`<span>👤 ${r.requester}</span>`:''}${statusBadge(r.status)}</div></div>`).join('')}</div></div>
+      </div>
+
+      <div>
+        <!-- TASKS -->
+        <div class="panel" style="margin-bottom:14px"><div class="panel-header"><span class="panel-title">وظایف</span></div><div class="panel-body">${pt.length===0?'<div style="text-align:center;padding:14px;color:var(--text-muted);font-size:.78rem">بدون وظیفه</div>':pt.map(t=>`<div style="display:flex;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid var(--border)"><div class="kanban-card-priority ${t.priority}"></div><div style="flex:1"><div style="font-size:.78rem;font-weight:600">${t.title}</div>${t.assignee?`<div style="font-size:.62rem;color:var(--text-muted)">مسئول: ${t.assignee}</div>`:''}</div><select style="background:var(--bg);border:1px solid var(--border);border-radius:var(--radius-xs);color:var(--text);font-family:inherit;font-size:.65rem;padding:2px 5px" onchange="updateTaskStatus(${t.id},this.value)"><option value="در انتظار" ${t.status==='در انتظار'?'selected':''}>در انتظار</option><option value="در حال انجام" ${t.status==='در حال انجام'?'selected':''}>در حال انجام</option><option value="انجام شده" ${t.status==='انجام شده'?'selected':''}>انجام شده</option></select></div>`).join('')}</div></div>
+
+        <!-- NOTES -->
+        <div class="panel" style="margin-bottom:14px"><div class="panel-header"><span class="panel-title">یادداشت‌ها (${toPersianNum(pn.length)})</span></div><div class="panel-body">${pn.length===0?'<div style="text-align:center;padding:14px;color:var(--text-muted);font-size:.78rem">بدون یادداشت</div>':pn.map(n=>`<div class="note-card"><div class="note-title">${n.title}</div><div class="note-preview">${n.content}</div><div class="note-date">${n.createdAt}</div></div>`).join('')}</div></div>
+
+        <!-- DELIVERY CHECKLIST -->
+        <div class="panel"><div class="panel-header"><span class="panel-title">چک‌لیست تحویل</span></div><div class="panel-body">${['نسخه Full HD','نسخه 4K','نسخه عمودی','نسخه اینستاگرام','نسخه یوتیوب','فایل پروژه آرشیو شد','فوتیج‌ها بکاپ شدند','تایید کارفرما','تسویه حساب'].map(i=>`<div class="checklist-item" onclick="this.classList.toggle('checked')"><div class="check-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div><span class="checklist-text">${i}</span></div>`).join('')}</div></div>
+      </div>
+    </div>`;
+
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById('page-project-detail').classList.add('active');
+  document.getElementById('pageTitle').textContent=p.title;
+  document.getElementById('pageBreadcrumb').textContent=`خانه / پروژه‌ها / ${p.title}`;
+  currentPage='project-detail';
+}
+
+function addEquipmentToProject(pid){
+  populateProjectSelect('eProject');
+  document.getElementById('eProject').value=pid;
+  document.getElementById('eName').value='';
+  document.getElementById('eCategory').value='📷 دوربین';
+  document.getElementById('eQty').value='1';
+  document.getElementById('eResponsible').value='';
+  document.getElementById('eNote').value='';
+  openModal('newEquipmentModal');
+}
+
+// ===================== TASKS VIEW =====================
+let taskView='kanban';
+function switchTaskView(v,t){taskView=v;document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));if(t)t.classList.add('active');renderTasks()}
+function renderTasks(){
+  const c=document.getElementById('tasksContainer');
+  if(!DATA.tasks.length){c.innerHTML='<div class="empty-state"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg><h3>بدون وظیفه</h3><button class="btn btn-primary" onclick="openNewTaskModal()">وظیفه جدید</button></div>';return}
+  if(taskView==='kanban'){const cols=['در انتظار','در حال انجام','انجام شده'],cc=['var(--warning)','var(--info)','var(--success)'];c.innerHTML=`<div class="kanban">${cols.map((col,ci)=>{const ts=DATA.tasks.filter(t=>t.status===col);return`<div class="kanban-col"><div class="kanban-col-header"><div class="kanban-col-title"><span style="width:9px;height:9px;border-radius:50%;background:${cc[ci]}"></span>${col}</div><div class="kanban-col-count">${toPersianNum(ts.length)}</div></div><div class="kanban-col-body" ondragover="event.preventDefault();this.classList.add('drag-over')" ondragleave="this.classList.remove('drag-over')" ondrop="dropTask(event,'${col}');this.classList.remove('drag-over')">${ts.map(t=>{const pn=t.projectId?DATA.projects.find(x=>x.id===t.projectId)?.title||'':'';return`<div class="kanban-card" draggable="true" ondragstart="dragTask(event,${t.id})"><div class="kanban-card-title">${t.title}</div>${pn?`<div style="font-size:.62rem;color:var(--accent);margin-bottom:4px">🎬 ${pn}</div>`:''}<div class="kanban-card-meta"><span class="kanban-card-priority ${t.priority}"></span><span>${t.dueDate||''}</span><span>${t.assignee||''}</span><button class="btn btn-ghost btn-sm" style="padding:2px 4px;font-size:.58rem;color:var(--danger)" onclick="deleteTask(${t.id})">✕</button></div></div>`}).join('')}</div></div>`}).join('')}</div>`}else{c.innerHTML=`<div class="panel"><table class="data-table"><thead><tr><th>عنوان</th><th>پروژه</th><th>اولویت</th><th>مسئول</th><th>سررسید</th><th>وضعیت</th><th></th></tr></thead><tbody>${DATA.tasks.map(t=>{const pn=t.projectId?DATA.projects.find(x=>x.id===t.projectId)?.title||'—':'—';const pm={high:'بالا',medium:'متوسط',low:'پایین'};return`<tr><td style="font-weight:600">${t.title}</td><td style="font-size:.72rem">${pn}</td><td><span class="kanban-card-priority ${t.priority}" style="display:inline-block;margin-left:4px"></span>${pm[t.priority]}</td><td>${t.assignee||'—'}</td><td style="direction:ltr">${t.dueDate||'—'}</td><td><select style="background:var(--bg);border:1px solid var(--border);border-radius:var(--radius-xs);color:var(--text);font-family:inherit;font-size:.68rem;padding:2px 5px" onchange="updateTaskStatus(${t.id},this.value)"><option value="در انتظار" ${t.status==='در انتظار'?'selected':''}>در انتظار</option><option value="در حال انجام" ${t.status==='در حال انجام'?'selected':''}>در حال انجام</option><option value="انجام شده" ${t.status==='انجام شده'?'selected':''}>انجام شده</option></select></td><td><button class="btn btn-ghost btn-sm" style="color:var(--danger)" onclick="deleteTask(${t.id})">✕</button></td></tr>`}).join('')}</tbody></table></div>`}
+}
+let dragTaskId=null;function dragTask(e,id){dragTaskId=id;e.dataTransfer.effectAllowed='move'}
+function dropTask(e,s){e.preventDefault();if(dragTaskId){updateTaskStatus(dragTaskId,s);dragTaskId=null}}
+
+// ===================== CALENDAR =====================
+function renderCalendar(){
+  const c=document.getElementById('calendarContainer'),now=new Date(),y=now.getFullYear(),m=now.getMonth(),dim=new Date(y,m+1,0).getDate(),fd=(new Date(y,m,1).getDay()+1)%7;
+  const mn=['ژانویه','فوریه','مارس','آوریل','مه','ژوئن','ژوئیه','اوت','سپتامبر','اکتبر','نوامبر','دسامبر'],dn=['شنبه','یکشنبه','دوشنبه','سه‌شنبه','چهارشنبه','پنجشنبه','جمعه'];
+  let days='';for(let i=0;i<fd;i++)days+='<div class="calendar-day other-month"></div>';for(let d=1;d<=dim;d++)days+=`<div class="calendar-day ${d===now.getDate()?'today':''}">${toPersianNum(d)}</div>`;
+  const ut=DATA.tasks.filter(t=>t.status!=='انجام شده'&&t.dueDate).slice(0,6);
+  c.innerHTML=`<div class="grid-2"><div class="panel"><div class="calendar-header"><h3>${mn[m]} ${y}</h3></div><div class="calendar-grid">${dn.map(d=>`<div class="calendar-day-name">${d.slice(0,2)}</div>`).join('')}${days}</div><div style="padding:10px 14px;border-top:1px solid var(--border);text-align:center"><span style="font-size:.72rem;color:var(--text-muted)">تاریخ شمسی: </span><span style="font-size:.78rem;font-weight:600;color:var(--accent);direction:ltr">${getPersianDate()}</span></div></div><div><div class="panel" style="margin-bottom:14px"><div class="panel-header"><span class="panel-title">مهلت‌های نزدیک</span></div><div class="panel-body">${ut.length?ut.map(t=>`<div style="display:flex;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid var(--border)"><div class="kanban-card-priority ${t.priority}"></div><div style="flex:1;font-size:.78rem;font-weight:500">${t.title}</div><span style="font-size:.68rem;color:var(--text-muted);direction:ltr">${t.dueDate}</span></div>`).join(''):'<div style="text-align:center;padding:14px;color:var(--text-muted);font-size:.78rem">مهلتی نیست</div>'}</div></div><div class="panel"><div class="panel-header"><span class="panel-title">پروژه‌های نزدیک تحویل</span></div><div class="panel-body">${DATA.projects.filter(p=>!p.archived).length?DATA.projects.filter(p=>!p.archived).slice(0,5).map(p=>`<div style="display:flex;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid var(--border);cursor:pointer" onclick="viewProject(${p.id})"><div style="flex:1;font-size:.78rem;font-weight:500">${p.title}</div>${statusBadge(p.status)}</div>`).join(''):'<div style="text-align:center;padding:14px;color:var(--text-muted);font-size:.78rem">پروژه‌ای نیست</div>'}</div></div></div></div>`;
+}
+
+// ===================== REVISIONS =====================
+function renderRevisions(){
+  const c=document.getElementById('revisionsContainer');
+  if(!DATA.revisions.length){c.innerHTML='<div class="empty-state"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.12 2.12 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/></svg><h3>بدون اصلاحیه</h3><button class="btn btn-primary" onclick="openNewRevisionModal()">ثبت اصلاحیه</button></div>';return}
+  const g={};DATA.revisions.forEach(r=>{if(!g[r.projectId])g[r.projectId]=[];g[r.projectId].push(r)});
+  c.innerHTML=Object.entries(g).map(([pid,rvs])=>{const p=DATA.projects.find(x=>x.id===Number(pid));return`<div class="panel" style="margin-bottom:14px"><div class="panel-header"><span class="panel-title">🎬 ${p?p.title:'?'} — ${toPersianNum(rvs.length)} اصلاحیه</span><button class="btn btn-ghost btn-sm" onclick="viewProject(${Number(pid)})">مشاهده</button></div><div class="panel-body">${rvs.map(r=>`<div class="revision-card"><div class="revision-header"><span class="revision-num">#${toPersianNum(r.number)}</span><div style="display:flex;gap:6px;align-items:center"><select style="background:var(--bg);border:1px solid var(--border);border-radius:var(--radius-xs);color:var(--text);font-family:inherit;font-size:.68rem;padding:3px 6px" onchange="updateRevisionStatus(${r.id},this.value)"><option value="در انتظار" ${r.status==='در انتظار'?'selected':''}>در انتظار</option><option value="در حال انجام" ${r.status==='در حال انجام'?'selected':''}>در حال انجام</option><option value="انجام شده" ${r.status==='انجام شده'?'selected':''}>انجام شده</option></select><button class="btn btn-ghost btn-sm" style="padding:2px 5px;color:var(--danger);font-size:.65rem" onclick="deleteRevision(${r.id})">✕</button></div></div><div class="revision-title">${r.title}</div>${r.description?`<div class="revision-desc">${r.description}</div>`:''}<div class="revision-meta"><span>📅 ${r.createdAt}</span>${r.requester?`<span>👤 ${r.requester}</span>`:''}${statusBadge(r.status)}</div></div>`).join('')}</div></div>`}).join('');
+}
+
+// ===================== FILES =====================
+function renderFiles(){
+  const c=document.getElementById('filesContainer');
+  if(!DATA.projects.length){c.innerHTML='<div class="empty-state"><h3>فایلی نیست</h3><p>ابتدا پروژه بسازید</p></div>';return}
+  c.innerHTML=`<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px;margin-bottom:22px">${[{l:'فوتیج خام',e:'MP4',cl:'video'},{l:'فایل صوتی',e:'WAV',cl:'audio'},{l:'گرافیک',e:'PSD',cl:'image'},{l:'پروژه',e:'PRPROJ',cl:'doc'},{l:'خروجی',e:'MOV',cl:'video'}].map(f=>`<div class="panel" style="cursor:pointer;text-align:center;padding:18px" onmouseover="this.style.borderColor='var(--accent)'" onmouseout="this.style.borderColor='var(--border)'"><div style="font-size:1.4rem;margin-bottom:6px">📁</div><div style="font-size:.82rem;font-weight:600">${f.l}</div><div style="font-size:.62rem;color:var(--text-muted);margin-top:3px">.${f.e}</div></div>`).join('')}</div><div class="panel"><div class="panel-header"><span class="panel-title">فایل‌ها</span></div><div class="panel-body">${DATA.projects.map(p=>`<div class="file-item" onclick="viewProject(${p.id})" style="cursor:pointer"><div class="file-icon video">🎬</div><div class="file-info"><div class="file-name">${p.title}</div><div class="file-size">${p.code}</div></div>${statusBadge(p.status)}</div>`).join('')}</div></div>`;
+}
+
+// ===================== NOTES =====================
+function renderNotes(){
+  const c=document.getElementById('notesContainer');
+  if(!DATA.notes.length){c.innerHTML='<div class="empty-state"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg><h3>بدون یادداشت</h3><button class="btn btn-primary" onclick="openNewNoteModal()">یادداشت جدید</button></div>';return}
+  c.innerHTML=`<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px">${DATA.notes.map(n=>{const pn=n.projectId?DATA.projects.find(x=>x.id===n.projectId)?.title||'':'';return`<div class="note-card" style="position:relative"><button class="btn btn-ghost btn-sm" style="position:absolute;top:8px;left:8px;padding:2px 5px;color:var(--danger);font-size:.65rem" onclick="deleteNote(${n.id})">✕</button>${pn?`<div style="font-size:.62rem;color:var(--accent);margin-bottom:4px">🎬 ${pn}</div>`:''}<div class="note-title">${n.title}</div><div class="note-preview">${n.content||'بدون متن'}</div><div class="note-date">${n.createdAt}</div></div>`}).join('')}</div>`;
+}
+
+// ===================== REPORTS =====================
+function renderReports(){
+  const c=document.getElementById('reportsContainer'),t=DATA.projects.length,a=DATA.projects.filter(p=>!p.archived&&p.status!=='بسته شده'&&p.status!=='تحویل شده'&&p.status!=='آرشیو شده').length,d=DATA.projects.filter(p=>p.status==='تحویل شده'||p.status==='بسته شده').length,tc=DATA.projects.reduce((s,p)=>s+(p.contract||0),0),tp=DATA.projects.reduce((s,p)=>s+(p.paid||0),0),tr=DATA.revisions.length,ot=DATA.tasks.filter(x=>x.status!=='انجام شده').length,dt=DATA.tasks.filter(x=>x.status==='انجام شده').length;
+  // Equipment stats
+  let totalEq=0, totalChecked=0;
+  DATA.projects.filter(p=>!p.archived).forEach(p=>{const eq=p.equipment||[];totalEq+=eq.length;totalChecked+=eq.filter(e=>e.checked).length});
+  const eqPctGlobal = totalEq>0?Math.round(totalChecked/totalEq*100):0;
+  c.innerHTML=`<div class="stats-grid" style="grid-template-columns:repeat(auto-fit,minmax(170px,1fr));margin-bottom:22px"><div class="stat-card gold" style="padding:14px"><div class="stat-value" style="font-size:1.3rem">${toPersianNum(t)}</div><div class="stat-label">کل پروژه‌ها</div></div><div class="stat-card blue" style="padding:14px"><div class="stat-value" style="font-size:1.3rem">${toPersianNum(a)}</div><div class="stat-label">فعال</div></div><div class="stat-card green" style="padding:14px"><div class="stat-value" style="font-size:1.3rem">${toPersianNum(d)}</div><div class="stat-label">تکمیل‌شده</div></div><div class="stat-card red" style="padding:14px"><div class="stat-value" style="font-size:1.3rem">${toPersianNum(tr)}</div><div class="stat-label">اصلاحیه‌ها</div></div></div><div class="grid-2"><div class="panel"><div class="panel-header"><span class="panel-title">مالی</span></div><div class="panel-body"><div style="display:grid;gap:14px"><div style="display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--border)"><span style="font-size:.78rem;color:var(--text-secondary)">کل قراردادها</span><span style="font-size:.85rem;font-weight:700">${formatMoney(tc)} تومان</span></div><div style="display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--border)"><span style="font-size:.78rem;color:var(--text-secondary)">دریافتی</span><span style="font-size:.85rem;font-weight:700;color:var(--success)">${formatMoney(tp)} تومان</span></div><div style="display:flex;justify-content:space-between;padding:10px 0"><span style="font-size:.78rem;color:var(--text-secondary)">باقیمانده</span><span style="font-size:.85rem;font-weight:700;color:var(--danger)">${formatMoney(tc-tp)} تومان</span></div></div></div></div><div class="panel"><div class="panel-header"><span class="panel-title">وظایف</span></div><div class="panel-body"><div style="display:grid;gap:14px"><div style="display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--border)"><span style="font-size:.78rem;color:var(--text-secondary)">باز</span><span style="font-size:.85rem;font-weight:700;color:var(--warning)">${toPersianNum(ot)}</span></div><div style="display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--border)"><span style="font-size:.78rem;color:var(--text-secondary)">انجام‌شده</span><span style="font-size:.85rem;font-weight:700;color:var(--success)">${toPersianNum(dt)}</span></div><div style="display:flex;justify-content:space-between;padding:10px 0"><span style="font-size:.78rem;color:var(--text-secondary)">درصد تکمیل</span><span style="font-size:.85rem;font-weight:700">${toPersianNum(ot+dt>0?Math.round(dt/(ot+dt)*100):0)}٪</span></div></div></div></div></div><div class="grid-2" style="margin-top:18px"><div class="panel"><div class="panel-header"><span class="panel-title">🔧 تجهیزات</span></div><div class="panel-body"><div style="display:grid;gap:14px"><div style="display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--border)"><span style="font-size:.78rem;color:var(--text-secondary)">کل تجهیزات</span><span style="font-size:.85rem;font-weight:700">${toPersianNum(totalEq)}</span></div><div style="display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--border)"><span style="font-size:.78rem;color:var(--text-secondary)">آماده‌شده</span><span style="font-size:.85rem;font-weight:700;color:var(--success)">${toPersianNum(totalChecked)}</span></div><div style="display:flex;justify-content:space-between;padding:10px 0"><span style="font-size:.78rem;color:var(--text-secondary)">درصد آماده‌سازی</span><span style="font-size:.85rem;font-weight:700;color:var(--accent)">${toPersianNum(eqPctGlobal)}٪</span></div></div></div></div><div class="panel"><div class="panel-header"><span class="panel-title">وضعیت پروژه‌ها</span></div><div class="panel-body"><div style="display:grid;gap:8px">${['در انتظار شروع','پیش‌تولید','فیلم‌برداری','تدوین','اصلاحیه','آماده تحویل','تحویل شده'].map(s=>{const cnt=DATA.projects.filter(p=>p.status===s).length,pct=t>0?Math.round(cnt/t*100):0;return`<div style="padding:8px;background:var(--bg);border-radius:var(--radius-sm);border:1px solid var(--border)"><div style="display:flex;justify-content:space-between;margin-bottom:4px"><span style="font-size:.72rem;font-weight:600">${s}</span><span style="font-size:.72rem;font-weight:700;color:var(--accent)">${toPersianNum(cnt)}</span></div><div class="progress-bar"><div class="progress-fill" style="width:${pct}%"></div></div></div>`}).join('')}</div></div></div></div>`;
+}
+
+// ===================== ARCHIVE =====================
+function renderArchive(){
+  const c=document.getElementById('archiveContainer'),ar=DATA.projects.filter(p=>p.archived||p.status==='آرشیو شده'||p.status==='بسته شده');
+  c.innerHTML=ar.length?ar.map(p=>projectCardMini(p)).join(''):'<div class="empty-state"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><polyline points="21 8 21 21 3 21 3 8"/><rect x="1" y="3" width="22" height="5"/><line x1="10" y1="12" x2="14" y2="12"/></svg><h3>آرشیو خالی</h3></div>';
+}
+
+// ===================== INIT =====================
+function init(){
+  loadData();
+  const st=localStorage.getItem('avfxTheme');
+  if(st==='light'){document.documentElement.setAttribute('data-theme','light');document.getElementById('themeIcon').innerHTML='<circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>'}
+  renderAll();
+}
+document.querySelectorAll('.modal-overlay').forEach(o=>{o.addEventListener('click',e=>{if(e.target===o)o.classList.remove('show')})});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('.modal-overlay.show').forEach(m=>m.classList.remove('show'))});
+init();
+</script>
+</body>
+</html>
